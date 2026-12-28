@@ -1,65 +1,32 @@
-# JSQI v3.0 — 제주 서비스 품질 인증 심사 시스템 (mirjournal)
+# JSQI v3.1 — 서비스 품질 인증 심사 시스템 (전국 확장형 · mirjournal)
 
-기존 `ocusun/jsqiaj` (JSQI v2.0, 커밋 `0dbb9df`)를 기반으로 **에디토리얼 가이드급 UI**, **감사 추적 거버넌스**, **독립 심사원 리워드 체계**, **하이브리드 현장 증빙 사진 시스템**을 통합한 단일 파일(`index.html`) 오프라인 지원 웹 애플리케이션입니다.
+기존 `ocusun/jsqiaj` (JSQI v2.0, 커밋 `0dbb9df`)를 기반으로 **전국 17개 시·도 계층형 지역 선택**, **에디토리얼 가이드급 UI**, **감사 추적 거버넌스**, **독립 심사원 리워드 체계**, **하이브리드 현장 증빙 사진 시스템**을 통합한 단일 파일(`index.html`) 오프라인 지원 웹 애플리케이션입니다.
 
-> **안내:** 본 패키지는 사전 검토용이며 기존 GitHub 저장소(`ocusun/jsqiaj`)를 직접 덮어쓰지 않았습니다. 검토 완료 후 아래 업데이트 절차에 따라 반영하세요.
+## 1. v3.1 주요 업데이트
 
-## 1. v2.0 → v3.0 주요 변경 사항
+- **전국 계층형 지역 구분 (`시·도` → `시·군·구` → `상세 읍·면·동/상권`)**:
+  - 1차 드롭다운: 대한민국 전체 17개 시·도(`서울특별시`, `부산광역시`, `대구광역시`, `인천광역시`, `광주광역시`, `대전광역시`, `울산광역시`, `세종특별자치시`, `경기도`, `강원특별자치도`, `충청북도`, `충청남도`, `전북특별자치도`, `전라남도`, `경상북도`, `경상남도`, `제주특별자치도`).
+  - 2차 드롭다운: 선택된 시·도에 맞춘 실제 시·군·구 목록 자동 연동.
+  - 3차 선택 입력: 상세 읍·면·동 또는 상권 자유 입력 (`예: 하효동 · 표선면 · 성수동`).
+  - `제주특별자치도` 선택 시 주요 읍·면·동 빠른 선택 칩(`서귀포시`: 하효동·표선면·남원읍·성산읍·안덕면·중문·대정읍·서귀동 / `제주시`: 애월읍·구좌읍·한림읍·조천읍·우도면·노형동·연동·이도동) 지원.
+  - 기본값: `제주특별자치도` → `서귀포시`, 매장명 플레이스홀더: `예: 테라로사 서귀포점` (실제 평가 결과와 무관한 예시 표기).
+- **기존 v3.0 전체 기능 보존**:
+  - 5대 독립 심사 원칙 배너 및 헌장 모달, 고유 심사 번호(`JSQI-2026-XXXX`), 이해충돌 없음 서약 체크박스(미체크 시 제출 비활성화).
+  - 5대 핵심 결격 사유(Red-Line Gate) 및 증빙 메모란.
+  - 100점 가중 BARS 5대 부문(20/25/30/15/10점), ±10점 교차 검증 편차 자동 감지(`재심사 권고`).
+  - 하이브리드 현장 증빙 사진(필수 4종 + 조건부 1종), 익명성·개인정보 보호 배너, 브라우저 자동 압축 및 `localStorage` 폴백.
+  - 독립 심사원 리워드 모의 정산(점수 무관 중립 원칙, 기본 `+10,000 P` / 정밀 소견 `+2,000 P` / ±8점 교차 검증 `+3,000 P` / 결격 증빙 `+2,000 P`, 누락·미서약 시 지급 보류).
+  - SVG 레이더 차트 + 인쇄용 공식 리포트 카드(`window.print()`) + JSON 내보내기.
 
-- **미쉐린 가이드풍 에디토리얼 디자인**: 아카이벌 웜 아이보리(`#F9F6F1`), 에스프레소 차콜(`#1C1B19`), 버건디(`#7A1E2C`), 앤티크 브라스 골드(`#B08D57`) 팔레트와 4단계 가이드 스텝퍼(`심사 정보·서약 → 결격 5종 → 5대 부문 채점 → 등급 리포트·제출`).
-- **완전 오프라인 단일 파일**: 외부 CDN 폰트·차트 라이브러리 의존 없이 순수 HTML/CSS/SVG/JS로 동작하며, `localStorage` 자동 임시 저장을 지원합니다.
-- **5대 독립 심사 원칙 (Ethics & Independence Charter)**: 완전 익명 방문, 사전 통보 금지, 전액 자체 비용 결제, 최소 2회 교차 검증, 이해충돌 배제 서약 배너 및 전문 모달.
-- **감사 추적 메타데이터**: 고유 심사 번호(`JSQI-2026-XXXX`) 자동 발급, 심사위원 익명 코드, 방문 차수(`1차 익명` / `2차 교차` / `재심사`), 시간대(`오픈` / `피크` / `오프피크`), 영수증 확인, **이해충돌 없음 서약 체크박스(미체크 시 제출 비활성화)**.
-- **5대 핵심 결격 사유 (Red-Line Gate)**: 기존 5종(식품 안전성, 소방·안전, 위생 환경, 소비자 권리, 법규 준수)을 유지하며 1개라도 체크 시 점수 무관 즉시 부적격 배너 + 증빙 메모란 활성화.
-- **하이브리드 현장 증빙 사진 시스템**:
-  - 필수 4종(① 영수증·주문 내역, ② 제공 음료·디저트, ③ 매장 공간·좌석 청결 전경, ④ 가격·원산지 표시판/메뉴판) + 조건부 1종(결격 사유 적발 또는 BARS 하위 2단계 저점 부여 시 자동 필수 활성화).
-  - 익명성·개인정보 보호 배너(`직원·타 손님 얼굴이 식별되는 사진, 주방 내부 무단 촬영 금지`).
-  - 브라우저 측 Canvas 자동 리사이즈/JPEG 압축 및 `localStorage` 쿼터 초과 방지 폴백(메타데이터 유지), 인쇄 리포트 내 썸네일 출력.
-  - `GAS_URL` 전송 시 용량 초과 방지를 위해 base64 대신 경량 메타데이터(`photoEvidenceCount`, `requiredPhotosComplete`, `conditionalPhotoRequired`, `conditionalPhotosAttached`, `photoEvidenceMeta`)만 전송.
-- **교차 검증 편차 자동 감지**: 1차 점수 입력 시 현재 점수와의 편차를 자동 계산해 **±10점 이상 차이 시 `재심사 권고 (편차 주의)`** 플래그를 표시합니다.
-- **공식 심사 리포트 카드**: 인라인 SVG 레이더 차트 + 부문별 막대 차트, 첨부 사진 썸네일 그리드, 핵심 강점·개선 권고·익명 심사총평(점수 기반 초안 생성 포함), 이의제기·재심사 절차 안내, 인쇄/PDF(`window.print()`), JSON 내보내기 지원.
+## 2. 기존 `GAS_URL` 호환성
 
-## 2. 100점 가중 BARS 채점 체계 및 등급 기준
+기존 `GAS_URL` 엔드포인트를 그대로 유지하며, 하위 호환성을 위해 결합 문자열 `region`과 구조화 필드를 함께 전송합니다.
 
-| 부문 | 가중치 | 원점수 만점 |
-| --- | ---: | ---: |
-| 1. 시설 및 위생 관리 | 20점 | 10점 |
-| 2. 서비스 접객 품질 | 25점 | 10점 |
-| 3. 콘텐츠 품질 (맛·온도·독창성) | 30점 | 10점 |
-| 4. 로컬리티 & ESG | 15점 | 10점 |
-| 5. 편의 및 기술 | 10점 | 10점 |
-| **합계** | **100점** | **50점** |
+- **기존 유지 필드**: `storeName`, `region`(예: `"제주특별자치도 서귀포시 하효동"`), `reviewer`, `visit`, `critical`, `s1`~`s5`, `total`, `grade`
+- **v3.1 확장 필드**: `version`(`"3.1"`), `sido`, `sigungu`, `regionDetail`, `auditId`, `visitDate`, `timeSlot`, `receiptChecked`, `receiptNote`, `conflictDeclared`, `criticalItems`, `criticalNotes`, `rawS1`~`rawS5`, `firstVisitScore`, `variance`, `reinspectionFlag`, `strengths`, `improvements`, `summaryComment`, `inspectorRewardEstimate`, `rewardEligibility`, `rewardBreakdown`, `inspectorTier`, `photoEvidenceCount`, `requiredPhotosComplete`, `conditionalPhotoRequired`, `conditionalPhotosAttached`, `condPhotoMemo`, `photoEvidenceMeta`
 
-### 등급 체계
-- **JSQI 3스타 · SIGNATURE**: 92 ~ 100점 (일부러 찾아갈 목적지형)
-- **JSQI 2스타 · EXCELLENCE**: 85 ~ 91점 (우회해서라도 들를 만한 수준)
-- **JSQI 1스타 · RECOMMENDED**: 78 ~ 84점 (해당 지역 믿고 추천할 곳)
-- **JSQI SELECT**: 70 ~ 77점 (기본기 우수, 보완 포인트 제시)
-- **보류 / 부적격**: 70점 미만 또는 핵심 결격 사유 해당
-
-## 3. 독립 심사원 리워드 거버넌스 (모의 정산)
-
-> **독립 리워드 원칙:** 리워드는 점수의 높고 낮음과 무관하며, 평가 대상 매장의 협찬·후원과 완전히 분리된 독립 운영 기금으로 지급됩니다.
-
-| 항목 | 지급 기준 | 모의 적립 |
-| --- | --- | ---: |
-| 기본 검증 리워드 | 영수증 확인 + 이해충돌 서약 + 5대 부문 채점 완료 + 필수/조건부 사진 첨부 | +10,000 P |
-| 정밀 소견 보너스 | 핵심 강점 · 개선 권고 각 20자 이상 구체적 작성 | +2,000 P |
-| 교차 검증 일치 보너스 | 1차·2차 블라인드 점수 편차 ±8점 이내 | +3,000 P |
-| 결격 증빙 보너스 | 결격 사유 발견 시 증빙 메모 20자 이상 첨부 (독립 검토 후 확정) | +2,000 P |
-
-- **지급 보류 조건**: 이해충돌 미서약, 영수증 미확인, 결격 적발 시 증빙 메모 20자 미만, **필수 사진 4종 또는 조건부 증빙 사진 미첨부**.
-- **인스펙터 등급(모의 누적)**: `준심사원`(0~29,999 P) → `공인 인스펙터`(30,000~99,999 P) → `수석 인스펙터`(100,000 P+).
-
-## 4. 기존 `GAS_URL` 호환성
-
-기존 `GAS_URL`과 지역 옵션(`표선면`, `남원읍`, `성산읍`, `기타 제주지역`)을 그대로 보존하며 아래 필드를 전송합니다.
-
-- **기존 유지 필드**: `storeName`, `region`, `reviewer`, `visit`, `critical`, `s1`~`s5`(가중 점수), `total`, `grade`
-- **v3.0 확장 필드**: `version`, `auditId`, `visitDate`, `timeSlot`, `receiptChecked`, `receiptNote`, `conflictDeclared`, `criticalItems`, `criticalNotes`, `rawS1`~`rawS5`, `firstVisitScore`, `variance`, `reinspectionFlag`, `strengths`, `improvements`, `summaryComment`, `inspectorRewardEstimate`, `rewardEligibility`, `rewardBreakdown`, `inspectorTier`, `photoEvidenceCount`, `requiredPhotosComplete`, `conditionalPhotoRequired`, `conditionalPhotosAttached`, `condPhotoMemo`, `photoEvidenceMeta`
-
-## 5. GitHub Pages (`ocusun/jsqiaj`) 반영 방법
+## 3. GitHub Pages (`ocusun/jsqiaj`) 반영 방법
 
 1. 압축을 해제해 `index.html`과 `README.md`를 확인합니다.
-2. `https://github.com/ocusun/jsqiaj` 저장소에서 기존 `index.html`을 새 `index.html`로 교체(또는 git push)합니다.
-3. 저장소의 **Settings → Pages**에서 `main` 브랜치 `/ (root)` 배포 상태를 확인하면 몇 분 내 자동 반영됩니다.
+2. `https://github.com/ocusun/jsqiaj` 저장소의 `main` 브랜치에서 `index.html`을 업로드/교체(또는 `git push`)합니다.
+3. **Settings → Pages**(`main` / `/ (root)`)에서 몇 분 내 `https://ocusun.github.io/jsqiaj/`에 자동 반영됩니다.
