@@ -3,420 +3,3011 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JSQI 인증 심사 시스템 v2.0 — mirjournal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin
-  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<title>JSQI v3.0 — 제주 서비스 품질 인증 심사 시스템 | mirjournal</title>
 <style>
-  :root{
-    --ink:#15263d; --ink2:#27405f; --gold:#9c7b2e; --gold-soft:#c8a64e;
-    --paper:#f3f0e8; --card:#fff; --line:rgba(21,38,61,.12);
-    --muted:#5b6b7e; --crit:#b3261e; --crit-bg:#fbeae8;
-    --serif:'Nanum Myeongjo',serif; --sans:'Pretendard','system-ui',sans-serif;
+  :root {
+    --ivory: #F9F6F1;
+    --ivory-deep: #F1ECE3;
+    --paper: #FFFEFB;
+    --charcoal: #1C1B19;
+    --charcoal-soft: #36332E;
+    --muted: #6C665D;
+    --burgundy: #7A1E2C;
+    --burgundy-dark: #5B1420;
+    --burgundy-soft: #F7ECEE;
+    --burgundy-line: #DEC0C5;
+    --brass: #B08D57;
+    --brass-dark: #8C6D3D;
+    --brass-soft: #F5EFE3;
+    --brass-line: #E0CFAF;
+    --border: #E4DDD0;
+    --border-strong: #D0C6B4;
+    --ok: #2D5A43;
+    --ok-soft: #EDF4F0;
+    --warn: #8A5A1A;
+    --warn-soft: #FBF3E4;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Georgia', 'AppleMyungjo', 'Batang', 'Nanum Myeongjo', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Pretendard', 'Segoe UI', sans-serif;
+    --shadow-sm: 0 1px 3px rgba(28, 27, 25, 0.05);
+    --shadow-md: 0 8px 28px rgba(28, 27, 25, 0.07);
+    --radius: 12px;
   }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
-    line-height:1.6;font-size:15px;letter-spacing:-.01em;-webkit-text-size-adjust:100%;}
-  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px;}
 
-  header{text-align:center;margin-bottom:22px;}
-  .eyebrow{font-size:11px;letter-spacing:.34em;color:var(--gold);font-weight:700;
-    text-transform:uppercase;}
-  h1{font-family:var(--serif);font-weight:800;font-size:30px;margin:8px 0 4px;letter-spacing:-.02em;}
-  header .sub{font-size:12.5px;color:var(--muted);}
-  .ethics{background:#fbfaf6;border:1px dashed var(--line);border-radius:10px;
-    font-size:12.5px;color:var(--ink2);padding:10px 14px;margin-top:14px;text-align:left;}
-  .ethics b{color:var(--gold);}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
 
-  section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(21,38,61,.04);}
-  .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;}
-  .sec-head h2{font-size:16px;font-weight:700;margin:0;display:flex;align-items:center;gap:10px;}
-  .sec-head h2::before{content:"";width:6px;height:18px;background:var(--ink);border-radius:3px;}
-  .subtotal{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;}
-  .subtotal b{font-family:var(--serif);color:var(--ink);font-size:15px;}
+  /* Layout */
+  .shell {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0 16px 104px;
+  }
 
-  .field{display:grid;grid-template-columns:1fr;gap:10px;}
-  @media(min-width:520px){.field{grid-template-columns:1fr 1fr;}}
-  input[type=text],select{width:100%;padding:11px 12px;background:#fbfaf6;
-    border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;
-    color:var(--ink);outline:none;}
-  input[type=text]:focus,select:focus{border-color:var(--ink);}
+  /* Top Masthead */
+  .masthead {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 10px rgba(28, 27, 25, 0.03);
+  }
+  .masthead-inner {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .seal {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--brass);
+    background: var(--burgundy);
+    color: #F9F6F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex: none;
+  }
+  .brand-text .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass-dark);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .brand-text h1 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 2px 0 0;
+    line-height: 1.2;
+    color: var(--charcoal);
+  }
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .audit-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--ivory);
+    border: 1px solid var(--border-strong);
+    color: var(--charcoal-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .draft-status {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
 
-  /* 결격 */
-  .crit-card{background:var(--crit-bg);border-color:#e9bdb8;}
-  .crit-card h2::before{background:var(--crit);}
-  .crit-intro{font-size:12.5px;color:var(--crit);margin:-4px 0 12px;}
-  .crit-row{display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid #f0cfca;
-    border-radius:9px;padding:11px 13px;margin-bottom:8px;cursor:pointer;}
-  .crit-row input{margin-top:2px;width:18px;height:18px;accent-color:var(--crit);flex:none;}
-  .crit-row .ct{font-size:13.5px;}
-  .crit-row .ct b{display:block;color:var(--crit);font-size:13px;margin-bottom:1px;}
-  .crit-row .ct span{color:var(--ink2);}
+  /* Stepper */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .step-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--ivory);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 8px 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.25;
+  }
+  .step-btn .step-num {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--brass-dark);
+  }
+  .step-btn:hover {
+    border-color: var(--brass);
+    color: var(--charcoal);
+  }
+  .step-btn.active {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: #F9F6F1;
+  }
+  .step-btn.active .step-num {
+    color: #E8CFA2;
+  }
+  .step-btn.done:not(.active) {
+    border-color: var(--brass-line);
+    background: var(--brass-soft);
+    color: var(--charcoal);
+  }
 
-  /* 심사 문항 (BARS) */
-  .item{border:1px solid var(--line);border-radius:11px;margin-bottom:12px;overflow:hidden;}
-  .item-q{display:flex;justify-content:space-between;align-items:center;gap:10px;
-    background:#fbfaf6;padding:11px 14px;border-bottom:1px solid var(--line);}
-  .item-q .q{font-weight:700;font-size:14px;}
-  .item-q .q em{font-style:normal;color:var(--gold);font-size:11.5px;font-weight:700;margin-left:5px;}
-  .item-q .pt{font-family:var(--serif);font-weight:800;color:var(--gold);font-size:14px;white-space:nowrap;}
-  .anchors{padding:5px 8px 7px;}
-  .anchor{display:flex;align-items:flex-start;gap:11px;padding:9px 8px;border-radius:8px;
-    cursor:pointer;border:1px solid transparent;}
-  .anchor:hover{background:#fbfaf6;}
-  .anchor.sel{background:#fff;border-color:var(--gold-soft);box-shadow:0 0 0 1px var(--gold-soft) inset;}
-  .anchor input{position:absolute;opacity:0;pointer-events:none;}
-  .anchor .sc{flex:none;width:26px;height:26px;border-radius:50%;background:#e7e2d6;
-    color:var(--muted);display:flex;align-items:center;justify-content:center;
-    font-weight:700;font-size:13px;transition:.15s;}
-  .anchor.sel .sc{background:var(--ink);color:#fff;}
-  .anchor.sel.top .sc{background:var(--gold);}
-  .anchor .txt{font-size:13.3px;color:var(--ink2);padding-top:3px;line-height:1.45;}
-  .anchor.sel .txt{color:var(--ink);}
+  /* Ethics Banner */
+  .charter-banner {
+    margin: 20px 0 16px;
+    background: var(--paper);
+    border: 1px solid var(--brass-line);
+    border-left: 4px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .charter-copy {
+    flex: 1 1 260px;
+  }
+  .charter-copy .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass-dark);
+    margin-bottom: 4px;
+  }
+  .charter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .charter-tag {
+    font-size: 12px;
+    color: var(--charcoal-soft);
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .btn-text-link {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--brass);
+    color: var(--brass-dark);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .btn-text-link:hover {
+    background: var(--brass);
+    color: #fff;
+  }
 
-  /* 결과 */
-  .result{border-radius:20px;padding:30px 22px;text-align:center;color:#fff;
-    background:var(--ink);transition:.4s;}
-  .result .track{font-size:11px;letter-spacing:.28em;text-transform:uppercase;
-    font-weight:700;opacity:.7;}
-  .result .score{font-size:62px;font-weight:800;font-family:var(--serif);margin:6px 0 2px;line-height:1;}
-  .result .grade{font-size:20px;font-weight:700;}
-  .result .gsub{font-size:12.5px;opacity:.78;margin-top:6px;}
+  /* Panels / Cards */
+  .step-panel { display: none; animation: fadeIn 0.22s ease; }
+  .step-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-  .btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;}
-  @media(min-width:520px){.btns{grid-template-columns:1fr 3fr;}}
-  button{font-family:inherit;font-weight:800;border-radius:13px;padding:15px;cursor:pointer;
-    font-size:15px;border:none;transition:.15s;}
-  .btn-reset{background:#fff;border:2px solid var(--line);color:var(--ink);}
-  .btn-reset:hover{background:var(--ink);color:#fff;}
-  .btn-submit{background:var(--ink);color:#fff;}
-  .btn-submit:hover{background:var(--ink2);}
-  #status{text-align:center;font-size:13px;min-height:20px;margin-top:10px;}
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin: 16px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-head h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+  }
+  .card-head .desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+  .weight-badge {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--burgundy);
+    background: var(--burgundy-soft);
+    border: 1px solid var(--burgundy-line);
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex: none;
+  }
 
-  footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:26px;line-height:1.7;}
+  /* Form Controls */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 580px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 580px) {
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--charcoal-soft);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .field label .req { color: var(--burgundy); margin-left: 2px; }
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--ivory);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+  }
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="date"]:focus,
+  select:focus,
+  textarea:focus {
+    background: #fff;
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(122, 30, 44, 0.09);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 76px;
+    line-height: 1.5;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* Pledge Boxes */
+  .pledge-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    background: var(--ivory);
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: border-color 0.16s, background 0.16s;
+  }
+  .pledge-box:hover { border-color: var(--brass); }
+  .pledge-box.checked {
+    border-color: var(--brass);
+    background: var(--brass-soft);
+  }
+  .pledge-box.required-pledge:not(.checked) {
+    border-color: var(--burgundy-line);
+    background: var(--burgundy-soft);
+  }
+  .pledge-box input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--burgundy);
+    margin-top: 2px;
+    flex: none;
+    cursor: pointer;
+  }
+  .pledge-box .ptxt strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+  .pledge-box .ptxt span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Disqualifiers */
+  .redline-alert {
+    display: none;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background: var(--burgundy);
+    color: #F9F6F1;
+    border-radius: 10px;
+    border: 1px solid var(--burgundy-dark);
+  }
+  .redline-alert.show { display: block; }
+  .redline-alert strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .redline-alert p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.92;
+  }
+
+  .crit-pass-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--ok-soft);
+    border: 1px solid #C6DCCF;
+    color: var(--ok);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .crit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--ivory);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .crit-item:hover { border-color: var(--burgundy-line); }
+  .crit-item.flagged {
+    background: var(--burgundy-soft);
+    border-color: var(--burgundy);
+  }
+  .crit-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--burgundy);
+    margin-top: 2px;
+    flex: none;
+    cursor: pointer;
+  }
+  .crit-item .ct-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--charcoal);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .crit-item.flagged .ct-title { color: var(--burgundy); }
+  .crit-item .ct-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+  .evidence-wrap {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  /* Step 3: Live Score Strip & BARS */
+  .live-score-strip {
+    background: var(--charcoal);
+    color: #F9F6F1;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-md);
+  }
+  .live-score-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .live-score-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: #F0D9AD;
+    line-height: 1;
+  }
+  .live-score-max {
+    font-size: 13px;
+    color: #C7BEB0;
+  }
+  .live-tier-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(176, 141, 87, 0.22);
+    border: 1px solid var(--brass);
+    color: #F3DFB8;
+  }
+  .live-tier-chip.disq {
+    background: var(--burgundy);
+    border-color: #E29AA5;
+    color: #fff;
+  }
+
+  .section-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin: 12px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sec-pill {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--paper);
+    color: var(--charcoal-soft);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .sec-pill:hover { border-color: var(--brass); }
+  .sec-pill.active {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: #F9F6F1;
+  }
+
+  .bars-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--paper);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .bars-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+  }
+  .bars-q {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--charcoal);
+  }
+  .bars-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--burgundy);
+    background: var(--burgundy-soft);
+    border: 1px solid var(--burgundy-line);
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .bars-pt {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brass-dark);
+    white-space: nowrap;
+  }
+  .bars-selected-subline {
+    padding: 9px 15px;
+    background: var(--brass-soft);
+    border-bottom: 1px solid var(--brass-line);
+    font-size: 13px;
+    color: var(--charcoal);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .bars-selected-subline .badge {
+    font-family: var(--serif);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--brass);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+  .bars-options {
+    padding: 8px;
+    display: grid;
+    gap: 5px;
+  }
+  .anchor-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .anchor-opt:hover { background: var(--ivory); }
+  .anchor-opt.sel {
+    background: #fff;
+    border-color: var(--brass);
+    box-shadow: 0 0 0 1px var(--brass) inset;
+  }
+  .anchor-opt input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .score-circle {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ivory-deep);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .anchor-opt.sel .score-circle {
+    background: var(--charcoal);
+    color: #fff;
+  }
+  .anchor-opt.sel.is-max .score-circle {
+    background: var(--burgundy);
+    color: #F9F6F1;
+  }
+  .anchor-text {
+    font-size: 13.3px;
+    color: var(--charcoal-soft);
+    padding-top: 2px;
+    line-height: 1.45;
+  }
+  .anchor-opt.sel .anchor-text { color: var(--charcoal); font-weight: 500; }
+
+  /* Cross Validation Box */
+  .xval-card {
+    background: var(--ivory);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 15px 16px;
+    margin-top: 16px;
+  }
+  .xval-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .xval-head strong {
+    font-size: 13.5px;
+    color: var(--charcoal);
+  }
+  .variance-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ivory-deep);
+    color: var(--muted);
+  }
+  .variance-badge.ok {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border: 1px solid #C6DCCF;
+  }
+  .variance-badge.warn {
+    background: var(--burgundy);
+    color: #fff;
+  }
+
+  /* Report / Certificate */
+  .certificate {
+    background: var(--paper);
+    border: 2px solid var(--charcoal);
+    outline: 1px solid var(--brass);
+    outline-offset: -8px;
+    border-radius: 12px;
+    padding: 30px 26px;
+    box-shadow: var(--shadow-md);
+  }
+  .cert-top {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass-dark);
+    font-weight: 700;
+  }
+  .cert-stars {
+    font-size: 24px;
+    color: var(--brass);
+    letter-spacing: 0.2em;
+    margin: 10px 0 4px;
+    min-height: 30px;
+  }
+  .cert-tier {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin: 2px 0;
+  }
+  .cert-tier.disq { color: var(--burgundy); }
+  .cert-subtitle {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+  .cert-score-box {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: var(--charcoal);
+    color: #F9F6F1;
+  }
+  .cert-score-box.disq { background: var(--burgundy); }
+  .cert-score-box .num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: #F0D9AD;
+    line-height: 1;
+  }
+  .cert-score-box.disq .num { color: #fff; }
+  .cert-score-box .denom { font-size: 13px; opacity: 0.85; }
+
+  .cert-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+    padding: 14px 16px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  @media (min-width: 600px) {
+    .cert-meta-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .meta-item .mk { font-size: 11px; color: var(--muted); display: block; }
+  .meta-item .mv { font-weight: 700; color: var(--charcoal); }
+
+  /* Visualizations */
+  .viz-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+    margin: 20px 0;
+  }
+  @media (min-width: 640px) {
+    .viz-grid { grid-template-columns: 270px 1fr; }
+  }
+  .radar-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .bar-row {
+    margin-bottom: 13px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--charcoal);
+  }
+  .bar-label span:last-child {
+    font-family: var(--serif);
+    color: var(--burgundy);
+  }
+  .bar-track {
+    height: 10px;
+    background: var(--ivory-deep);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--burgundy), var(--brass));
+    transition: width 0.35s ease;
+  }
+
+  /* Tier Legend */
+  .tier-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .legend-item {
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--ivory);
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .legend-item.current {
+    border-color: var(--burgundy);
+    background: var(--burgundy-soft);
+  }
+  .legend-item strong { display: block; color: var(--charcoal); font-size: 12px; }
+  .legend-item span { color: var(--muted); }
+
+  /* Governance / Appeal Notice */
+  .appeal-box {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--ivory);
+    border-left: 3px solid var(--charcoal);
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--charcoal-soft);
+    line-height: 1.55;
+  }
+  .appeal-box strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 13.5px;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  /* Action Bar / Bottom Nav */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--paper);
+    color: var(--charcoal);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--charcoal);
+    background: var(--ivory);
+  }
+  .btn-primary {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: #F9F6F1;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--burgundy-dark);
+    border-color: var(--burgundy-dark);
+  }
+  .btn-dark {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: #F9F6F1;
+  }
+  .btn-dark:hover:not(:disabled) {
+    background: #000;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .submit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  @media (min-width: 580px) {
+    .submit-grid { grid-template-columns: 1fr 1fr 1.6fr; }
+  }
+  .status-msg {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 22px;
+  }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 27, 25, 0.55);
+    z-index: 100;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border: 1px solid var(--brass);
+    border-radius: 14px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  }
+  .modal h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin: 0 0 12px;
+    color: var(--charcoal);
+  }
+  .charter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+  }
+  .charter-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .charter-list li:last-child { border-bottom: none; }
+  .charter-list strong {
+    color: var(--burgundy);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--charcoal);
+    color: #F9F6F1;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 120;
+    border: 1px solid var(--brass);
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Inspector Reward System */
+  .btn-reward-pill {
+    appearance: none;
+    background: var(--brass-soft);
+    border: 1px solid var(--brass);
+    color: var(--brass-dark);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .btn-reward-pill:hover {
+    background: var(--brass);
+    color: #fff;
+  }
+  .reward-preview-bar {
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--brass-line);
+    background: linear-gradient(135deg, var(--brass-soft) 0%, #FAF7F0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .reward-preview-bar.hold {
+    border-color: var(--burgundy-line);
+    background: var(--burgundy-soft);
+  }
+  .reward-preview-bar .rp-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--brass-dark);
+    text-transform: uppercase;
+  }
+  .reward-preview-bar.hold .rp-title { color: var(--burgundy); }
+  .reward-preview-bar .rp-amt {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-top: 1px;
+  }
+  .reward-card {
+    margin-top: 20px;
+    padding: 18px 20px;
+    background: #FAF6ED;
+    border: 1px solid var(--brass);
+    border-radius: 10px;
+  }
+  .reward-card.hold {
+    background: var(--burgundy-soft);
+    border-color: var(--burgundy);
+  }
+  .reward-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--brass-line);
+  }
+  .reward-card.hold .reward-card-head { border-bottom-color: var(--burgundy-line); }
+  .reward-card-head h3 {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    margin: 0;
+    color: var(--charcoal);
+  }
+  .reward-total {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--burgundy);
+    line-height: 1.1;
+  }
+  .reward-status-chip {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    border: 1px solid #C6DCCF;
+    margin-top: 4px;
+  }
+  .reward-status-chip.hold {
+    background: var(--burgundy);
+    color: #fff;
+    border-color: var(--burgundy-dark);
+  }
+  .reward-breakdown {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+    display: grid;
+    gap: 7px;
+  }
+  .reward-breakdown li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(255, 254, 251, 0.85);
+    border: 1px solid var(--border);
+  }
+  .reward-breakdown li .rb-desc { color: var(--muted); font-size: 11.5px; display: block; }
+  .reward-breakdown li .rb-pts { font-family: var(--serif); font-weight: 700; white-space: nowrap; color: var(--muted); }
+  .reward-breakdown li.earned { border-color: var(--brass); background: #fff; }
+  .reward-breakdown li.earned .rb-pts { color: var(--ok); }
+  .reward-neutrality {
+    font-size: 12px;
+    color: var(--charcoal-soft);
+    line-height: 1.5;
+    padding: 9px 11px;
+    background: var(--paper);
+    border-left: 3px solid var(--brass);
+    border-radius: 4px;
+  }
+  .tier-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+  .tier-node {
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--ivory);
+    text-align: center;
+    font-size: 12px;
+  }
+  .tier-node.active {
+    border-color: var(--brass);
+    background: var(--brass-soft);
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .tier-node small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ledger-row:last-child { border-bottom: none; }
+
+  /* Field Photo Evidence System */
+  .privacy-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    background: var(--burgundy-soft);
+    border: 1px solid var(--burgundy-line);
+    border-left: 4px solid var(--burgundy);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--charcoal-soft);
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .privacy-banner strong { color: var(--burgundy); }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 580px) {
+    .photo-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .photo-slot {
+    border: 1px dashed var(--border-strong);
+    background: var(--ivory);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.16s ease;
+  }
+  .photo-slot.filled {
+    border-style: solid;
+    border-color: var(--brass);
+    background: var(--paper);
+  }
+  .photo-slot.cond-required {
+    border-style: dashed;
+    border-color: var(--burgundy);
+    background: var(--burgundy-soft);
+  }
+  .photo-slot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .photo-slot-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.3;
+  }
+  .photo-slot-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .photo-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: var(--ivory-deep);
+    color: var(--muted);
+  }
+  .photo-tag.req { background: var(--burgundy-soft); color: var(--burgundy); border: 1px solid var(--burgundy-line); }
+  .photo-tag.done { background: var(--ok-soft); color: var(--ok); border: 1px solid #C6DCCF; }
+  .photo-thumb-wrap {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #EFECE6;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-empty-hint {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    padding: 12px;
+  }
+  .photo-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .photo-upload-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: var(--charcoal);
+    color: #F9F6F1;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    transition: background 0.15s ease;
+  }
+  .photo-upload-btn:hover { background: var(--burgundy); }
+  .photo-upload-btn input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .photo-del-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--paper);
+    color: var(--burgundy);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .photo-del-btn:hover { background: var(--burgundy-soft); border-color: var(--burgundy); }
+  .photo-meta-line {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cond-photo-card {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1.5px dashed var(--burgundy);
+    background: #FDF5F6;
+  }
+  .rep-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 600px) {
+    .rep-photo-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .rep-photo-tile {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+  .rep-photo-tile .img-box {
+    aspect-ratio: 4 / 3;
+    background: #EFECE6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .rep-photo-tile .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rep-photo-tile .cap {
+    padding: 5px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--charcoal-soft);
+    line-height: 1.25;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    line-height: 1.65;
+  }
+
+  /* Print Styles */
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .masthead, .charter-banner, .nav-bar, .no-print, .toast, .modal-backdrop, #statusMsg { display: none !important; }
+    .shell { max-width: 100%; padding: 0; }
+    .step-panel { display: none !important; }
+    #step-4 { display: block !important; }
+    .certificate {
+      box-shadow: none;
+      border-width: 1.5px;
+      padding: 20px;
+      break-inside: avoid;
+    }
+    textarea {
+      border: 1px solid #d5cfc2;
+      background: #fff;
+      min-height: 48px;
+      resize: none;
+    }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <div class="eyebrow">Jeju Service Quality Index · v2.0</div>
-    <h1>JSQI 인증 심사</h1>
-    <p class="sub">한국표준협회 서비스인증 · KS-SQI 방법론 기반 · mirjournal.com</p>
-    <div class="ethics">
-      <b>심사 원칙</b> · 평가단은 익명으로 본인 비용을 지불하며 방문합니다. 협찬·할인을 받지 않으며,
-      각 점수는 인상이 아닌 <b>관찰 가능한 기준</b>에 따라 부여합니다. 등급 인증은 최소 2회 방문으로 일관성을 확인합니다.
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">J</div>
+        <div class="brand-text">
+          <div class="eyebrow">Jeju Service Quality Index · v3.0</div>
+          <h1>JSQI 인증 심사 시스템</h1>
+        </div>
+      </div>
+      <div class="header-meta">
+        <button type="button" class="btn-reward-pill" id="openRewardBtn">리워드 · 규정</button>
+        <span class="audit-pill" id="headerAuditId">JSQI-2026-0000</span>
+        <span class="draft-status" id="draftStatus">자동 저장 대기</span>
+      </div>
     </div>
-  </header>
 
-  <!-- 기본 정보 -->
-  <section class="card">
-    <div class="sec-head"><h2>기본 정보</h2></div>
-    <div class="field">
-      <input type="text" id="storeName" placeholder="매장명 *">
-      <select id="region">
-        <option value="표선면">표선면</option>
-        <option value="남원읍">남원읍</option>
-        <option value="성산읍">성산읍</option>
-        <option value="기타">기타 제주지역</option>
-      </select>
-      <input type="text" id="reviewer" placeholder="심사자명 / 닉네임">
-      <select id="visit">
-        <option value="1차">1차 방문</option>
-        <option value="2차">2차 방문</option>
-        <option value="재심">재심사</option>
-      </select>
-    </div>
-  </section>
-
-  <!-- 결격 사유 -->
-  <section class="card crit-card">
-    <div class="sec-head"><h2>⚠️ 핵심 결격 사유</h2></div>
-    <p class="crit-intro">하나라도 확인되면 점수와 무관하게 <b>즉시 인증 부적격</b>입니다. (객관 사실 판단)</p>
-    <div id="criticals"></div>
-  </section>
-
-  <!-- 심사 섹션 -->
-  <div id="sections"></div>
-
-  <!-- 결과 -->
-  <section class="result" id="result">
-    <p class="track" id="trackLabel">객관 인증 통과 · JSQI Score</p>
-    <div class="score" id="scoreVal">50</div>
-    <p class="grade" id="gradeName">PREMIUM GOLD</p>
-    <p class="gsub" id="gradeSub">50점 / 50점 · 최우수</p>
-  </section>
-
-  <div class="btns">
-    <button class="btn-reset" type="button" onclick="resetAll()">초기화</button>
-    <button class="btn-submit" type="button" onclick="submitData()">심사 결과 제출</button>
+    <nav class="stepper" aria-label="심사 단계">
+      <button type="button" class="step-btn active" data-step="1">
+        <span class="step-num">STEP 01</span>
+        <span>심사 정보·서약</span>
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="step-num">STEP 02</span>
+        <span>결격 5종</span>
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="step-num">STEP 03</span>
+        <span>5대 부문 채점</span>
+      </button>
+      <button type="button" class="step-btn" data-step="4">
+        <span class="step-num">STEP 04</span>
+        <span>등급 리포트·제출</span>
+      </button>
+    </nav>
   </div>
-  <p id="status"></p>
+</header>
+
+<main class="shell">
+  <!-- 5대 독립 심사 원칙 배너 -->
+  <section class="charter-banner" aria-label="5대 독립 심사 원칙">
+    <div class="charter-copy">
+      <div class="label">Ethics &amp; Independence Charter · 5대 독립 심사 원칙</div>
+      <div class="charter-tags">
+        <span class="charter-tag">완전 익명 방문</span>
+        <span class="charter-tag">사전 통보 금지</span>
+        <span class="charter-tag">전액 자체 비용 결제</span>
+        <span class="charter-tag">최소 2회 교차 검증</span>
+        <span class="charter-tag">이해충돌 배제 서약</span>
+      </div>
+    </div>
+    <button type="button" class="btn-text-link" id="openCharterBtn">헌장 전문 보기</button>
+  </section>
+
+  <!-- STEP 1: 심사 정보·서약 -->
+  <section class="step-panel active" id="step-1">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>감사 추적 메타데이터 &amp; 기본 정보</h2>
+          <p class="desc">현장 익명 심사의 공신력과 감사 추적을 위해 기본 정보를 정확히 기록합니다.</p>
+        </div>
+        <span class="weight-badge" id="step1AuditBadge">JSQI-2026-0000</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="storeName">대상 매장명 <span class="req">*</span></label>
+          <input type="text" id="storeName" placeholder="예: 표선 로스터리 커피" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="region">지역 구분 <span class="req">*</span></label>
+          <select id="region">
+            <option value="표선면">표선면</option>
+            <option value="남원읍">남원읍</option>
+            <option value="성산읍">성산읍</option>
+            <option value="기타">기타 제주지역</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="field">
+          <label for="reviewer">심사위원 익명 코드</label>
+          <input type="text" id="reviewer" placeholder="예: INS-J07 (미입력 시 익명 평가단)">
+        </div>
+        <div class="field">
+          <label for="visit">방문 차수 <span class="req">*</span></label>
+          <select id="visit">
+            <option value="1차">1차 익명</option>
+            <option value="2차">2차 교차</option>
+            <option value="재심">재심사</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="timeSlot">방문 시간대</label>
+          <select id="timeSlot">
+            <option value="오픈">오픈</option>
+            <option value="피크">피크</option>
+            <option value="오프피크">오프피크</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="field">
+          <label for="visitDate">방문 일자</label>
+          <input type="date" id="visitDate">
+        </div>
+        <div class="field">
+          <label for="receiptNote">주문 / 영수증 식별 메모 (선택)</label>
+          <input type="text" id="receiptNote" placeholder="예: 카드 끝자리 4120 / 아메리카노 외 1건">
+        </div>
+      </div>
+
+      <label class="pledge-box" id="receiptBox">
+        <input type="checkbox" id="receiptChecked">
+        <div class="ptxt">
+          <strong>영수증 · 주문 자체 결제 확인</strong>
+          <span>협찬·할인·무료 제공 없이 전액 심사위원 본인 비용으로 결제하고 실물/모바일 영수증을 보관 중입니다.</span>
+        </div>
+      </label>
+
+      <label class="pledge-box required-pledge" id="conflictBox">
+        <input type="checkbox" id="conflictDeclared">
+        <div class="ptxt">
+          <strong>이해충돌 없음 서약 (필수 · 미체크 시 제출 비활성화)</strong>
+          <span>본 심사위원은 대상 매장 및 운영주와 친인척·지분·고용·협찬 등 어떠한 이해관계도 없으며, 객관적 행동 기준(BARS)에 따라 독립적으로 심사했음을 서약합니다.</span>
+        </div>
+      </label>
+
+      <div class="reward-preview-bar hold" id="step1RewardBar">
+        <div>
+          <div class="rp-title">심사원 독립 리워드 미리보기 (모의 정산)</div>
+          <div class="rp-amt" id="step1RewardAmt">0 P · 지급 보류</div>
+        </div>
+        <div style="text-align:right;font-size:12px;color:var(--charcoal-soft);">
+          <div id="step1RewardReason">영수증 확인 및 이해충돌 없음 서약 필요</div>
+          <button type="button" class="btn-text-link" id="step1OpenRewardBtn" style="margin-top:6px;padding:4px 10px;font-size:11.5px;">적립 기준 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="btn" id="btnResetStep1">초기화</button>
+      <button type="button" class="btn btn-primary" data-goto="2">다음: 결격 5종 점검 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: 결격 5종 -->
+  <section class="step-panel" id="step-2">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>5대 핵심 결격 사유 (Red-Line Gate)</h2>
+          <p class="desc">객관적 사실 기반 안전·법규 점검입니다. 1개라도 해당 시 점수와 무관하게 즉시 부적격 처리됩니다.</p>
+        </div>
+        <span class="weight-badge" id="critCountBadge">적발 0 / 5</span>
+      </div>
+
+      <div class="redline-alert" id="redlineAlert" role="alert">
+        <strong>즉시 부적격 (DISQUALIFIED)</strong>
+        <p>핵심 결격 사유가 확인되어 총점과 무관하게 인증 대상에서 제외됩니다. 아래 증빙 메모란에 구체적 사실(시각·위치·상황)을 기록하세요.</p>
+      </div>
+
+      <div class="crit-pass-banner" id="critPassBanner">
+        <span>✓</span>
+        <span>현재 확인된 핵심 결격 사유가 없습니다. (Red-Line Gate 통과)</span>
+      </div>
+
+      <div id="criticalList"></div>
+
+      <div style="margin-top:12px;padding:10px 12px;background:var(--ivory);border:1px solid var(--border);border-radius:8px;font-size:12.5px;color:var(--charcoal-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;" id="step2PhotoHint">
+        <span>결격 사유 선택 시 Step 3에서 <b>조건부 증빙 사진</b> 첨부가 필수로 전환됩니다.</span>
+        <span class="photo-tag" id="step2PhotoTag">필수 사진 0/4</span>
+      </div>
+      <div class="evidence-wrap">
+        <div class="field">
+          <label for="criticalNotes">증빙 메모 및 현장 확인 기록</label>
+          <textarea id="criticalNotes" placeholder="결격 사유 해당 시 육하원칙으로 객관 사실을 기록하세요. (해당 없을 시 특이사항/위생 양호 메모 가능)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="btn" data-goto="1">← 이전: 심사 정보</button>
+      <button type="button" class="btn btn-primary" data-goto="3">다음: 5대 부문 채점 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: 5대 부문 채점 -->
+  <section class="step-panel" id="step-3">
+    <div class="live-score-strip" aria-live="polite">
+      <div class="live-score-left">
+        <span style="font-size:12px;color:#C7BEB0;letter-spacing:.08em;text-transform:uppercase;">Live Score</span>
+        <span class="live-score-num" id="liveScoreNum">100.0</span>
+        <span class="live-score-max">/ 100점</span>
+      </div>
+      <span class="live-tier-chip" id="liveTierChip">JSQI 3스타 · SIGNATURE</span>
+    </div>
+
+    <div class="section-nav" id="sectionNav" aria-label="평가 부문 빠른 이동"></div>
+
+    <!-- 현장 증빙 사진 첨부 (필수 4종 + 조건부 1종) -->
+    <div class="card" id="photoEvidenceCard">
+      <div class="card-head">
+        <div>
+          <h2>현장 증빙 사진 (하이브리드 증거 체계)</h2>
+          <p class="desc">클라이언트 측 자동 압축 저장 · GAS 전송 시 경량 메타데이터만 포함됩니다.</p>
+        </div>
+        <span class="weight-badge" id="photoCountBadge">필수 사진 0 / 4 완료</span>
+      </div>
+
+      <div class="privacy-banner" role="note">
+        <div>
+          <strong>익명성 · 개인정보 보호 지침:</strong> 직원·타 손님 얼굴이 식별되는 사진, 주방 내부 무단 촬영 금지 (익명성·개인정보 보호).
+        </div>
+      </div>
+
+      <div class="photo-grid" id="corePhotoGrid"></div>
+
+      <div class="cond-photo-card" id="condPhotoSection" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <strong style="color:var(--burgundy);font-size:13.5px;">조건부 추가 증빙 사진 (필수 활성화됨)</strong>
+          <span class="photo-tag req" id="condReasonBadge">결격 또는 저점 항목 감지</span>
+        </div>
+        <div id="condPhotoSlotMount"></div>
+        <div class="field" style="margin-top:10px;">
+          <label for="condPhotoMemo">조건부 증빙 사진 설명 메모</label>
+          <input type="text" id="condPhotoMemo" placeholder="예: 1번 화장실 휴지통 넘침 / 제공 음료 미온 확인 등 객관 사실 요약">
+        </div>
+      </div>
+    </div>
+
+    <div id="scoringContainer"></div>
+
+    <!-- 교차 검증 편차 자동 감지 -->
+    <div class="xval-card">
+      <div class="xval-head">
+        <strong>교차 검증 편차 자동 감지 (Cross-Validation)</strong>
+        <span class="variance-badge" id="varianceBadge">1차 점수 미입력</span>
+      </div>
+      <div class="grid-2" style="align-items:end;">
+        <div class="field">
+          <label for="firstVisitScore">1차 익명 방문 점수 (선택 · 0~100점)</label>
+          <input type="number" id="firstVisitScore" min="0" max="100" step="0.5" placeholder="예: 84.5 (2차 교차 검증 시 입력)">
+        </div>
+        <div class="field">
+          <div class="field-hint" id="varianceDetail" style="padding:10px 12px;background:var(--paper);border:1px solid var(--border);border-radius:8px;margin:0;">
+            1차 점수를 입력하면 현재 점수와의 편차를 자동 계산하며, ±10점 이상 차이 시 <b>재심사 권고</b> 플래그를 표시합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="btn" data-goto="2">← 이전: 결격 5종</button>
+      <button type="button" class="btn btn-primary" data-goto="4">다음: 등급 리포트·제출 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: 등급 리포트·제출 -->
+  <section class="step-panel" id="step-4">
+    <article class="certificate" id="certificateCard">
+      <div class="cert-top">
+        <div class="cert-eyebrow">Official Evaluation Report · JSQI v3.0</div>
+        <div class="cert-stars" id="certStars">★★★</div>
+        <div class="cert-tier" id="certTier">JSQI 3스타 · SIGNATURE</div>
+        <p class="cert-subtitle" id="certSubtitle">일부러 찾아갈 목적지형</p>
+        <div class="cert-score-box" id="certScoreBox">
+          <span class="num" id="certScoreNum">100.0</span>
+          <span class="denom">/ 100.0점</span>
+        </div>
+      </div>
+
+      <div class="cert-meta-grid">
+        <div class="meta-item"><span class="mk">고유 심사 번호</span><span class="mv" id="repAuditId">-</span></div>
+        <div class="meta-item"><span class="mk">대상 매장</span><span class="mv" id="repStoreName">미입력</span></div>
+        <div class="meta-item"><span class="mk">지역 구분</span><span class="mv" id="repRegion">-</span></div>
+        <div class="meta-item"><span class="mk">방문 차수 / 시간대</span><span class="mv" id="repVisit">-</span></div>
+        <div class="meta-item"><span class="mk">심사위원 코드</span><span class="mv" id="repReviewer">-</span></div>
+        <div class="meta-item"><span class="mk">교차 검증 / 결격</span><span class="mv" id="repStatusFlag">-</span></div>
+      </div>
+
+      <div class="viz-grid">
+        <div class="radar-wrap">
+          <svg id="radarSvg" width="246" height="236" viewBox="0 0 260 250" role="img" aria-label="5대 부문 레이더 차트"></svg>
+        </div>
+        <div id="barBreakdown"></div>
+      </div>
+
+      <div class="tier-legend" id="tierLegend"></div>
+
+      <!-- 심사총평 -->
+      <div style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <strong style="font-family:var(--serif);font-size:16px;">핵심 강점 · 개선 권고 · 익명 심사총평</strong>
+          <button type="button" class="btn-text-link no-print" id="autoDraftBtn">점수 기반 초안 생성</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="strengths">핵심 강점 (Key Strengths)</label>
+            <textarea id="strengths" placeholder="관찰된 우수 행동 및 차별화 요소"></textarea>
+          </div>
+          <div class="field">
+            <label for="improvements">개선 권고 (Recommendations)</label>
+            <textarea id="improvements" placeholder="차기 방문 전 보완이 권장되는 사항"></textarea>
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="summaryComment">익명 심사총평 (Anonymous Summary)</label>
+          <textarea id="summaryComment" placeholder="공식 리포트에 기재될 종합 심사 의견"></textarea>
+        </div>
+      </div>
+
+      <!-- 첨부 현장 증빙 사진 -->
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);" id="repPhotoSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-family:var(--serif);font-size:15.5px;">현장 증빙 사진 요약</strong>
+          <span class="photo-tag" id="repPhotoBadge">필수 사진 0 / 4 완료</span>
+        </div>
+        <div class="rep-photo-grid" id="repPhotoGrid"></div>
+        <div id="repCondPhotoWrap" style="margin-top:10px;display:none;"></div>
+      </div>
+
+      <!-- 이번 심사 예상 리워드 카드 -->
+      <div class="reward-card hold" id="reportRewardCard">
+        <div class="reward-card-head">
+          <div>
+            <h3>이번 심사 예상 리워드 <span style="font-size:11.5px;font-family:var(--sans);font-weight:600;color:var(--muted);">(모의 정산 · 백엔드 승인 전)</span></h3>
+            <span class="reward-status-chip hold" id="repRewardStatusChip">리워드 지급 보류</span>
+          </div>
+          <div style="text-align:right;">
+            <div class="reward-total" id="repRewardTotal">0 P</div>
+            <div style="font-size:11.5px;color:var(--muted);" id="repInspectorTier">누적 등급: 준심사원</div>
+          </div>
+        </div>
+        <ul class="reward-breakdown" id="repRewardBreakdown"></ul>
+        <div class="reward-neutrality">
+          <strong>독립 리워드 원칙:</strong> 리워드는 점수의 높고 낮음과 무관하며, 평가 대상 매장의 협찬·후원과 완전히 분리된 독립 운영 기금으로 지급됩니다. 미서약·영수증 미확인·근거 부실·이해충돌 의심 시 리워드 지급이 보류됩니다.
+        </div>
+      </div>
+
+      <!-- 이의제기·재심사 절차 안내 -->
+      <div class="appeal-box">
+        <strong>이의제기 및 재심사 절차 안내</strong>
+        본 결과는 5대 독립 심사 원칙과 행동 기준 척도(BARS)에 따라 익명 산출되었습니다. 결과 통보일로부터 14일 이내 객관적 개선 증빙(시정 사진·점검표·위생 기록 등)을 첨부해 공식 채널로 이의를 제기할 수 있으며, 접수 후 30일 이내 다른 심사위원의 비공개 재심사를 거쳐 최종 등급이 확정됩니다.
+      </div>
+    </article>
+
+    <!-- Actions -->
+    <div class="submit-grid no-print">
+      <button type="button" class="btn" id="printBtn">인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-dark" id="jsonExportBtn">JSON 내보내기</button>
+      <button type="button" class="btn btn-primary" id="submitBtn">GAS 서버로 결과 제출</button>
+    </div>
+    <p class="status-msg" id="statusMsg"></p>
+
+    <div class="nav-bar no-print">
+      <button type="button" class="btn" data-goto="3">← 이전: 5대 부문 채점</button>
+      <button type="button" class="btn" id="btnResetStep4">새 심사 초기화</button>
+    </div>
+  </section>
 
   <footer>
-    JSQI v2.0 · 행동 기준 척도(BARS) 적용판 — 본 결과는 인증 매뉴얼 제3장 지표에 근거합니다.<br>
+    JSQI v3.0 · 100점 가중 행동 기준 척도(BARS) &amp; 감사 추적 거버넌스 적용판<br>
     © mirjournal.com · Jeju Service Quality Index
   </footer>
+</main>
+
+<!-- 헌장 전문 모달 -->
+<div class="modal-backdrop" id="charterModal" role="dialog" aria-modal="true" aria-labelledby="charterModalTitle">
+  <div class="modal">
+    <h3 id="charterModalTitle">JSQI 5대 독립 심사 원칙</h3>
+    <ul class="charter-list">
+      <li><strong>01. 완전 익명 방문</strong>심사위원은 일반 고객과 동일한 동선과 방식으로 방문하며 신분을 공개하지 않습니다.</li>
+      <li><strong>02. 사전 통보 금지</strong>심사 일시·방문 인원·평가 목적을 매장에 사전 통지하지 않아 평상시 품질을 검증합니다.</li>
+      <li><strong>03. 전액 자체 비용 결제</strong>협찬·무료 시식·지인 할인을 전면 금지하며, 전액 본인 비용 결제 영수증으로 실방문을 입증합니다.</li>
+      <li><strong>04. 최소 2회 교차 검증</strong>단발성 편차를 배제하기 위해 상이한 시간대·방문 차수로 최소 2회 평가하고, ±10점 이상 편차 시 재심사를 권고합니다.</li>
+      <li><strong>05. 이해충돌 배제 서약</strong>대상 매장과 친인척·지분·고용·홍보 등 이해관계가 있는 심사위원은 해당 심사에 참여할 수 없습니다.</li>
+    </ul>
+    <div style="text-align:right;">
+      <button type="button" class="btn btn-primary" id="closeCharterBtn">확인</button>
+    </div>
+  </div>
 </div>
 
+<!-- 심사원 대시보드 · 리워드 규정 모달 -->
+<div class="modal-backdrop" id="rewardModal" role="dialog" aria-modal="true" aria-labelledby="rewardModalTitle">
+  <div class="modal" style="max-width:600px;">
+    <h3 id="rewardModalTitle">심사원 대시보드 · 독립 리워드 규정</h3>
+    <div class="reward-neutrality" style="margin-bottom:14px;">
+      <strong>독립 리워드 원칙 (Neutrality Rule)</strong><br>
+      리워드는 점수의 높고 낮음과 무관하며, 평가 대상 매장의 협찬·후원과 완전히 분리된 독립 운영 기금으로 지급됩니다.
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;background:var(--charcoal);color:#F9F6F1;border-radius:10px;margin-bottom:10px;">
+      <div>
+        <div style="font-size:11px;color:#C7BEB0;letter-spacing:.08em;">누적 모의 리워드</div>
+        <div style="font-family:var(--serif);font-size:24px;font-weight:700;color:#F0D9AD;" id="dashTotalPts">0 P</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:#C7BEB0;">현재 인스펙터 등급</div>
+        <div style="font-size:15px;font-weight:700;" id="dashTierName">준심사원</div>
+      </div>
+    </div>
+
+    <div class="tier-track" id="dashTierTrack">
+      <div class="tier-node active" data-tier="준심사원">준심사원<small>0 ~ 29,999 P</small></div>
+      <div class="tier-node" data-tier="공인 인스펙터">공인 인스펙터<small>30,000 ~ 99,999 P</small></div>
+      <div class="tier-node" data-tier="수석 인스펙터">수석 인스펙터<small>100,000 P+</small></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--charcoal);margin-bottom:6px;">지급 항목 기준 (모의 설정)</div>
+    <ul class="charter-list" style="margin-bottom:14px;">
+      <li><strong>기본 검증 리워드 · +10,000 P</strong>영수증 확인 + 이해충돌 없음 서약 + 5대 부문 채점 완료</li>
+      <li><strong>정밀 소견 보너스 · +2,000 P</strong>핵심 강점·개선 권고를 각 20자 이상 구체적으로 작성</li>
+      <li><strong>교차 검증 일치 보너스 · +3,000 P</strong>1차·2차 블라인드 점수 편차가 ±8점 이내일 때 (정확성 장려)</li>
+      <li><strong>결격 증빙 보너스 · +2,000 P</strong>핵심 결격 사유 발견 시 객관적 증빙 메모 20자 이상 첨부 (독립 검토 후 확정)</li>
+    </ul>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:12.5px;font-weight:700;color:var(--charcoal);">모의 적립 이력 (브라우저 저장)</span>
+      <button type="button" class="btn-text-link" id="simulateLogBtn" style="font-size:11.5px;padding:4px 10px;">이번 심사 모의 적립</button>
+    </div>
+    <div id="dashLedger" style="max-height:140px;overflow-y:auto;background:var(--ivory);border:1px solid var(--border);border-radius:8px;padding:4px 12px;margin-bottom:16px;"></div>
+
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn" id="clearLedgerBtn" style="font-size:12.5px;padding:9px 13px;">모의 이력 비우기</button>
+      <button type="button" class="btn btn-primary" id="closeRewardBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 초기화 확인 모달 -->
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal" style="max-width:420px;">
+    <h3 id="resetModalTitle">새 심사 초기화</h3>
+    <p style="font-size:14px;color:var(--charcoal-soft);margin:0 0 18px;">
+      현재 임시 저장된 심사 내용과 입력값을 모두 초기화하고 새로운 고유 심사 번호를 발급할까요?
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn" id="cancelResetBtn">취소</button>
+      <button type="button" class="btn btn-primary" id="confirmResetBtn">초기화 실행</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* ===== 설정 ===== */
-const GAS_URL = "https://script.google.com/macros/s/AKfycbxnBuN_ghZc1a8HVO3VpLu-QZstDQkqUSiW-YxhTwu5qLViEyUK9hQV2aZF7ao_8xzkDQ/exec"; // Google Apps Script 웹앱 배포 URL
+(() => {
+  /* ===== 기존 repo(ocusun/jsqiaj) GAS_URL 보존 ===== */
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbxnBuN_ghZc1a8HVO3VpLu-QZstDQkqUSiW-YxhTwu5qLViEyUK9hQV2aZF7ao_8xzkDQ/exec";
+  const STORAGE_KEY = "jsqi_v3_draft_v1";
+  const LEDGER_KEY = "jsqi_v3_inspector_ledger_v1";
+  const CORE_PHOTO_SLOTS = [
+    { key: "receipt", label: "① 영수증·주문 내역", desc: "방문·시간·자체 결제 인증" },
+    { key: "dish", label: "② 제공 음료·디저트", desc: "플레이팅·메뉴 구성 확인" },
+    { key: "space", label: "③ 매장 공간·좌석 청결 전경", desc: "인물 제외 · 동선/청결 확인" },
+    { key: "menu", label: "④ 가격·원산지 표시판/메뉴판", desc: "표시가격·원산지 일치 확인" }
+  ];
+  const COND_PHOTO_SLOT = { key: "cond", label: "⑤ 조건부 객관 증빙 사진", desc: "결격 사유 또는 하위 2단계 저점 항목 증빙" };
 
-/* ===== 결격 사유(5) ===== */
-const CRITICALS = [
-  ["식품 안전성","유통기한 경과 원재료 사용, 또는 냉장(0~10℃)·냉동(-18℃ 이하) 보관온도 미준수"],
-  ["소방·안전","비상구 적치·폐쇄, 소화기 미비치 또는 압력 불량 등 안전법규 위반"],
-  ["위생 환경","조리·객석 구역 해충, 곰팡이, 또는 심한 하수구 악취 확인"],
-  ["소비자 권리","표시가격과 실제 결제액 불일치, 가격 미표시 또는 원산지 거짓표시"],
-  ["법규 준수","영업신고증 미게시, 보건증 미소지, 법정 의무교육 미이수 등 행정 결함"],
-];
-
-/* ===== 5개 섹션 · 각 점수의 행동 기준(anchors[i] = i점) ===== */
-const SECTIONS = [
-  { title:"1. 시설 및 위생 관리", items:[
-    { q:"a. 화장실 비데 설치 및 위생 상태", anchors:[
-        "비데 미설치, 또는 설치되었으나 고장·오염",
-        "비데 설치, 그러나 일부 기능 불량 또는 청소 미흡",
-        "정상 작동, 노즐·좌변·주변 모두 청결"] },
-    { q:"b. 세면대 손세정제·페이퍼타올 구비", anchors:[
-        "세정제·건조 수단 모두 미비",
-        "둘 중 하나만 구비, 또는 소진 임박",
-        "세정제와 핸드타올(또는 건조기) 모두 충분"] },
-    { q:"c. 세면대·거울·바닥 청결도", anchors:[
-        "물때·얼룩·물고임이 뚜렷",
-        "대체로 양호하나 부분 오염·물기",
-        "얼룩·물기 없이 건조하게 관리됨"] },
-    { q:"d. 변기 및 휴지통 주변 청결", tag:"핵심", anchors:[
-        "오염·악취가 심각",
-        "눈에 띄는 오염 또는 휴지통 넘침",
-        "대체로 청결하나 관리 흔적 부족",
-        "청결하고 악취 없음",
-        "수시 점검 흔적(점검표 등) 확인, 항상 청결 유지"] },
-  ]},
-  { title:"2. 서비스 접객 품질", items:[
-    { q:"a. 10초 이내 인사 및 맞이 태도", anchors:[
-        "인사 없음 또는 무관심",
-        "뒤늦거나 형식적인 인사",
-        "입장 10초 내 아이컨택과 함께 자연스러운 환대"] },
-    { q:"b. 직원 복장 및 개인 위생 상태", anchors:[
-        "불결한 복장 또는 위생 우려(맨손 직접 조리 등)",
-        "무난하나 통일성·청결 일부 미흡",
-        "단정·청결하며 위생모·앞치마 등 적정 착용"] },
-    { q:"c. 메뉴 설명 및 전문적 답변", tag:"가중", anchors:[
-        "질문에 답하지 못하거나 잘못된 정보 제공",
-        "메뉴명만 인지, 재료·특징은 설명 불가",
-        "주요 재료와 추천 메뉴를 정확히 설명",
-        "원산지·로스팅·페어링 등 묻지 않은 정보까지 선제 제공"] },
-    { q:"d. 예외 상황 대처 및 친절도", tag:"가중", anchors:[
-        "요청·불만에 회피적이거나 불친절",
-        "처리하나 사무적·지연됨",
-        "신속·정중한 표준 대응",
-        "기대 이상의 회복 조치와 진정성 있는 응대"] },
-  ]},
-  { title:"3. 콘텐츠 품질", items:[
-    { q:"a. 음료·음식 제공 온도의 적정성", anchors:[
-        "미온 등 부적정 온도로 제공",
-        "대체로 적정하나 편차 있음",
-        "뜨거운 것은 뜨겁게, 찬 것은 차게 — 최적 온도"] },
-    { q:"b. 플레이팅·패키징 시각적 완성도", anchors:[
-        "정돈되지 않거나 조잡함",
-        "무난하나 차별성 없음",
-        "일관된 비주얼과 완성도 있는 포장"] },
-    { q:"c. 맛의 균일성 및 풍미", tag:"가중·복수방문", anchors:[
-        "풍미가 약하거나 결함 있음",
-        "평이한 수준",
-        "재료 풍미가 균형 있게 살아 있음",
-        "방문·메뉴 간 편차 없이 높은 완성도(복수 방문 확인)"] },
-    { q:"d. 시그니처 메뉴의 독창성", tag:"가중", anchors:[
-        "차별화된 메뉴 없음",
-        "흔한 메뉴 위주",
-        "인지 가능한 대표 메뉴 존재",
-        "이 매장만의 독창적 레시피·콘셉트가 명확"] },
-  ]},
-  { title:"4. 로컬리티 & ESG", items:[
-    { q:"a. 제주 로컬 식재료 활용도", tag:"가중", anchors:[
-        "제주산 원물 활용 없음",
-        "일부 사용하나 표기 없음",
-        "제주산 원물 사용 + 메뉴에 표기",
-        "지역(표선·남원 등) 원물을 주재료로, 직거래·산지 명시"] },
-    { q:"b. 공간·메뉴의 지역 스토리텔링", tag:"가중", anchors:[
-        "지역색 없음",
-        "장식 수준의 지역 모티프",
-        "공간 또는 메뉴에 지역 서사가 반영됨",
-        "공간·메뉴·브랜딩이 일관된 지역 서사로 설계됨"] },
-    { q:"c. 일회용품 절감·다회용기 정책", anchors:[
-        "일회용품 무분별 사용",
-        "일부 다회용기 또는 절감 안내",
-        "매장 내 다회용기 기본 + 절감 정책 운영"] },
-    { q:"d. 지역사회 상생 노력", anchors:[
-        "해당 없음",
-        "비정기적 기여",
-        "주민 할인·지역 직거래·고용 등 정기적 상생"] },
-  ]},
-  { title:"5. 편의 및 기술", items:[
-    { q:"a. 주차 및 무장애 접근성", anchors:[
-        "주차난 + 진입 턱 등 접근 곤란",
-        "주차 또는 무장애 진입 중 하나만 충족",
-        "주차 확보 + 경사로 등 휠체어·유모차 진입 가능"] },
-    { q:"b. 와이파이·콘센트 등 편의시설", anchors:[
-        "둘 다 없거나 불안정",
-        "하나만 또는 제한적 제공",
-        "무료 와이파이 안정 + 좌석 콘센트 충분"] },
-    { q:"c. 디지털 주문 시스템 직관성", tag:"가중", anchors:[
-        "시스템 부재 또는 사용 혼란",
-        "있으나 불편함",
-        "키오스크·모바일오더가 직관적",
-        "주문~수령(진동벨 등) 흐름이 매끄럽고 접근성 배려"] },
-    { q:"d. 대기 관리 및 혼잡시간 대응", tag:"가중·복수방문", anchors:[
-        "혼잡 시 방치",
-        "대기 안내 미흡",
-        "대기·순번 안내 체계 보유",
-        "피크타임 매뉴얼로 회전·안내가 안정적(복수 방문 확인)"] },
-  ]},
-];
-
-/* 등급(50점) */
-function gradeOf(t){
-  if(t>=45) return {n:"PREMIUM GOLD",k:"최우수",bg:"#9c7b2e"};
-  if(t>=38) return {n:"EXCELLENT SILVER",k:"우수",bg:"#64748b"};
-  if(t>=30) return {n:"QUALIFIED",k:"인증",bg:"#15643f"};
-  return        {n:"RE-INSPECTION",k:"재심사 필요",bg:"#b4791a"};
-}
-
-/* 렌더링 */
-function render(){
-  document.getElementById("criticals").innerHTML = CRITICALS.map(([t,d])=>`
-    <label class="crit-row">
-      <input type="checkbox" class="crit" onchange="calc()">
-      <span class="ct"><b>${t}</b><span>${d}</span></span>
-    </label>`).join("");
-
-  document.getElementById("sections").innerHTML = SECTIONS.map((sec,si)=>{
-    const max = sec.items.reduce((a,it)=>a+(it.anchors.length-1),0);
-    const items = sec.items.map((it,ii)=>{
-      const m = it.anchors.length-1;
-      const tag = it.tag ? `<em>(${it.tag})</em>` : "";
-      const rows = it.anchors.map((tx,v)=>`
-        <label class="anchor${v===m?" top":""}" data-name="it-${si}-${ii}">
-          <input type="radio" name="it-${si}-${ii}" value="${v}" ${v===m?"checked":""} onchange="calc()">
-          <span class="sc">${v}</span><span class="txt">${tx}</span>
-        </label>`).join("");
-      return `<div class="item">
-        <div class="item-q"><span class="q">${it.q}${tag}</span><span class="pt">${m}점</span></div>
-        <div class="anchors">${rows}</div></div>`;
-    }).join("");
-    return `<section class="card">
-      <div class="sec-head">
-        <h2>${sec.title}</h2>
-        <span class="subtotal"><b id="sub-${si}">${max}</b> / ${max}</span>
-      </div>${items}</section>`;
-  }).join("");
-
-  calc();
-}
-
-/* 채점 */
-function calc(){
-  let total=0;
-  SECTIONS.forEach((sec,si)=>{
-    let sub=0;
-    sec.items.forEach((it,ii)=>{
-      const name=`it-${si}-${ii}`;
-      let val=0;
-      document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{
-        r.closest(".anchor").classList.toggle("sel", r.checked);
-        if(r.checked) val=+r.value;
-      });
-      sub+=val;
-    });
-    document.getElementById("sub-"+si).innerText=sub;
-    total+=sub;
-  });
-
-  const failed=[...document.querySelectorAll(".crit")].some(c=>c.checked);
-  const res=document.getElementById("result");
-  const track=document.getElementById("trackLabel");
-  const sc=document.getElementById("scoreVal");
-  const gn=document.getElementById("gradeName");
-  const gs=document.getElementById("gradeSub");
-
-  if(failed){
-    res.style.background="#b3261e";
-    track.innerText="객관 인증 — 부적격";
-    sc.innerText="F";
-    gn.innerText="DISQUALIFIED (인증 부적격)";
-    gs.innerText="핵심 결격 사유 적발 — 점수 무관 탈락";
-  }else{
-    const g=gradeOf(total);
-    res.style.background=g.bg;
-    track.innerText="객관 인증 통과 · JSQI Score";
-    sc.innerText=total;
-    gn.innerText=`${g.n} (${g.k})`;
-    gs.innerText=`${total}점 / 50점`;
-  }
-}
-
-/* 초기화 */
-function resetAll(){
-  document.querySelectorAll(".item").forEach(item=>{
-    const radios=item.querySelectorAll('input[type=radio]');
-    radios[radios.length-1].checked=true;
-  });
-  document.querySelectorAll(".crit").forEach(c=>c.checked=false);
-  ["storeName","reviewer"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("status").innerText="";
-  calc();
-}
-
-/* 제출 */
-async function submitData(){
-  const status=document.getElementById("status");
-  const storeName=document.getElementById("storeName").value.trim();
-  if(!storeName){ status.style.color="#b3261e"; status.innerText="매장명을 입력해 주세요.";
-    document.getElementById("storeName").focus(); return; }
-
-  let total=0; const subs=[];
-  SECTIONS.forEach((sec,si)=>{
-    let sub=0;
-    sec.items.forEach((it,ii)=>{
-      const r=document.querySelector(`input[name="it-${si}-${ii}"]:checked`);
-      sub+=r?+r.value:0;
-    });
-    subs.push(sub); total+=sub;
-  });
-  const failed=[...document.querySelectorAll(".crit")].some(c=>c.checked);
-  const grade= failed ? "인증 부적격(결격)" : `${gradeOf(total).n} (${gradeOf(total).k})`;
-
-  const data={
-    storeName, region:document.getElementById("region").value,
-    reviewer:document.getElementById("reviewer").value.trim()||"익명 평가단",
-    visit:document.getElementById("visit").value,
-    critical:failed?"Y":"N",
-    s1:subs[0],s2:subs[1],s3:subs[2],s4:subs[3],s5:subs[4],
-    total:failed?"F":total, grade
+  const REWARD_RULES = {
+    base: 10000,
+    detail: 2000,
+    crossVal: 3000,
+    evidence: 2000
   };
 
-  if(!GAS_URL){
-    status.style.color="#b4791a";
-    status.innerText="GAS_URL 미설정 — 코드 상단 GAS_URL에 배포 주소를 넣으면 자동 저장됩니다.";
-    console.log("제출 데이터(미리보기):",data); return;
-  }
-  status.style.color="var(--muted)"; status.innerText="전송 중...";
-  try{
-    await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-    status.style.color="#15643f";
-    status.innerText=`'${storeName}' (${data.visit}) 심사 결과가 저장되었습니다 · ${data.grade}`;
-  }catch(e){
-    status.style.color="#b3261e";
-    status.innerText="전송 실패 — GAS 배포 권한(모든 사용자)과 URL을 확인해 주세요."; console.error(e);
-  }
-}
+  /* ===== 기존 5대 결격 사유 보존 ===== */
+  const CRITICALS = [
+    ["식품 안전성", "유통기한 경과 원재료 사용, 또는 냉장(0~10℃)·냉동(-18℃ 이하) 보관온도 미준수"],
+    ["소방·안전", "비상구 적치·폐쇄, 소화기 미비치 또는 압력 불량 등 안전법규 위반"],
+    ["위생 환경", "조리·객석 구역 해충, 곰팡이, 또는 심한 하수구 악취 확인"],
+    ["소비자 권리", "표시가격과 실제 결제액 불일치, 가격 미표시 또는 원산지 거짓표시"],
+    ["법규 준수", "영업신고증 미게시, 보건증 미소지, 법정 의무교육 미이수 등 행정 결함"],
+  ];
 
-render();
+  /* ===== 5대 부문 · 기존 문항/BARS 기준 유지 + 100점 가중 체계 =====
+     기존 각 부문 원점수 만점이 정확히 10점이므로 weight(20,25,30,15,10)를 적용해 정밀 100점 만점 산출 */
+  const SECTIONS = [
+    {
+      id: "s1", title: "1. 시설 및 위생 관리", short: "시설·위생", weight: 20, rawMax: 10,
+      items: [
+        { q: "a. 화장실 비데 설치 및 위생 상태", anchors: [
+          "비데 미설치, 또는 설치되었으나 고장·오염",
+          "비데 설치, 그러나 일부 기능 불량 또는 청소 미흡",
+          "정상 작동, 노즐·좌변·주변 모두 청결"
+        ]},
+        { q: "b. 세면대 손세정제·페이퍼타올 구비", anchors: [
+          "세정제·건조 수단 모두 미비",
+          "둘 중 하나만 구비, 또는 소진 임박",
+          "세정제와 핸드타올(또는 건조기) 모두 충분"
+        ]},
+        { q: "c. 세면대·거울·바닥 청결도", anchors: [
+          "물때·얼룩·물고임이 뚜렷",
+          "대체로 양호하나 부분 오염·물기",
+          "얼룩·물기 없이 건조하게 관리됨"
+        ]},
+        { q: "d. 변기 및 휴지통 주변 청결", tag: "핵심", anchors: [
+          "오염·악취가 심각",
+          "눈에 띄는 오염 또는 휴지통 넘침",
+          "대체로 청결하나 관리 흔적 부족",
+          "청결하고 악취 없음",
+          "수시 점검 흔적(점검표 등) 확인, 항상 청결 유지"
+        ]}
+      ]
+    },
+    {
+      id: "s2", title: "2. 서비스 접객 품질", short: "서비스", weight: 25, rawMax: 10,
+      items: [
+        { q: "a. 10초 이내 인사 및 맞이 태도", anchors: [
+          "인사 없음 또는 무관심",
+          "뒤늦거나 형식적인 인사",
+          "입장 10초 내 아이컨택과 함께 자연스러운 환대"
+        ]},
+        { q: "b. 직원 복장 및 개인 위생 상태", anchors: [
+          "불결한 복장 또는 위생 우려(맨손 직접 조리 등)",
+          "무난하나 통일성·청결 일부 미흡",
+          "단정·청결하며 위생모·앞치마 등 적정 착용"
+        ]},
+        { q: "c. 메뉴 설명 및 전문적 답변", tag: "가중", anchors: [
+          "질문에 답하지 못하거나 잘못된 정보 제공",
+          "메뉴명만 인지, 재료·특징은 설명 불가",
+          "주요 재료와 추천 메뉴를 정확히 설명",
+          "원산지·로스팅·페어링 등 묻지 않은 정보까지 선제 제공"
+        ]},
+        { q: "d. 예외 상황 대처 및 친절도", tag: "가중", anchors: [
+          "요청·불만에 회피적이거나 불친절",
+          "처리하나 사무적·지연됨",
+          "신속·정중한 표준 대응",
+          "기대 이상의 회복 조치와 진정성 있는 응대"
+        ]}
+      ]
+    },
+    {
+      id: "s3", title: "3. 콘텐츠 품질", short: "콘텐츠", weight: 30, rawMax: 10,
+      items: [
+        { q: "a. 음료·음식 제공 온도의 적정성", anchors: [
+          "미온 등 부적정 온도로 제공",
+          "대체로 적정하나 편차 있음",
+          "뜨거운 것은 뜨겁게, 찬 것은 차게 — 최적 온도"
+        ]},
+        { q: "b. 플레이팅·패키징 시각적 완성도", anchors: [
+          "정돈되지 않거나 조잡함",
+          "무난하나 차별성 없음",
+          "일관된 비주얼과 완성도 있는 포장"
+        ]},
+        { q: "c. 맛의 균일성 및 풍미", tag: "가중·복수방문", anchors: [
+          "풍미가 약하거나 결함 있음",
+          "평이한 수준",
+          "재료 풍미가 균형 있게 살아 있음",
+          "방문·메뉴 간 편차 없이 높은 완성도(복수 방문 확인)"
+        ]},
+        { q: "d. 시그니처 메뉴의 독창성", tag: "가중", anchors: [
+          "차별화된 메뉴 없음",
+          "흔한 메뉴 위주",
+          "인지 가능한 대표 메뉴 존재",
+          "이 매장만의 독창적 레시피·콘셉트가 명확"
+        ]}
+      ]
+    },
+    {
+      id: "s4", title: "4. 로컬리티 & ESG", short: "로컬·ESG", weight: 15, rawMax: 10,
+      items: [
+        { q: "a. 제주 로컬 식재료 활용도", tag: "가중", anchors: [
+          "제주산 원물 활용 없음",
+          "일부 사용하나 표기 없음",
+          "제주산 원물 사용 + 메뉴에 표기",
+          "지역(표선·남원 등) 원물을 주재료로, 직거래·산지 명시"
+        ]},
+        { q: "b. 공간·메뉴의 지역 스토리텔링", tag: "가중", anchors: [
+          "지역색 없음",
+          "장식 수준의 지역 모티프",
+          "공간 또는 메뉴에 지역 서사가 반영됨",
+          "공간·메뉴·브랜딩이 일관된 지역 서사로 설계됨"
+        ]},
+        { q: "c. 일회용품 절감·다회용기 정책", anchors: [
+          "일회용품 무분별 사용",
+          "일부 다회용기 또는 절감 안내",
+          "매장 내 다회용기 기본 + 절감 정책 운영"
+        ]},
+        { q: "d. 지역사회 상생 노력", anchors: [
+          "해당 없음",
+          "비정기적 기여",
+          "주민 할인·지역 직거래·고용 등 정기적 상생"
+        ]}
+      ]
+    },
+    {
+      id: "s5", title: "5. 편의 및 기술", short: "편의·기술", weight: 10, rawMax: 10,
+      items: [
+        { q: "a. 주차 및 무장애 접근성", anchors: [
+          "주차난 + 진입 턱 등 접근 곤란",
+          "주차 또는 무장애 진입 중 하나만 충족",
+          "주차 확보 + 경사로 등 휠체어·유모차 진입 가능"
+        ]},
+        { q: "b. 와이파이·콘센트 등 편의시설", anchors: [
+          "둘 다 없거나 불안정",
+          "하나만 또는 제한적 제공",
+          "무료 와이파이 안정 + 좌석 콘센트 충분"
+        ]},
+        { q: "c. 디지털 주문 시스템 직관성", tag: "가중", anchors: [
+          "시스템 부재 또는 사용 혼란",
+          "있으나 불편함",
+          "키오스크·모바일오더가 직관적",
+          "주문~수령(진동벨 등) 흐름이 매끄럽고 접근성 배려"
+        ]},
+        { q: "d. 대기 관리 및 혼잡시간 대응", tag: "가중·복수방문", anchors: [
+          "혼잡 시 방치",
+          "대기 안내 미흡",
+          "대기·순번 안내 체계 보유",
+          "피크타임 매뉴얼로 회전·안내가 안정적(복수 방문 확인)"
+        ]}
+      ]
+    }
+  ];
+
+  const TIERS = [
+    { key: "sig", min: 92, stars: "★★★", name: "JSQI 3스타 · SIGNATURE", short: "3스타 (92~100)", desc: "일부러 찾아갈 목적지형", disq: false },
+    { key: "exc", min: 85, stars: "★★", name: "JSQI 2스타 · EXCELLENCE", short: "2스타 (85~91)", desc: "우회해서라도 들를 만한 수준", disq: false },
+    { key: "rec", min: 78, stars: "★", name: "JSQI 1스타 · RECOMMENDED", short: "1스타 (78~84)", desc: "해당 지역 믿고 추천할 곳", disq: false },
+    { key: "sel", min: 70, stars: "◆", name: "JSQI SELECT", short: "SELECT (70~77)", desc: "기본기 우수, 보완 포인트 제시", disq: false },
+    { key: "hold", min: 0, stars: "—", name: "보류 / 부적격", short: "보류 (70 미만/결격)", desc: "기준 미달 또는 결격 사유 해당", disq: true }
+  ];
+
+  /* ===== 상태 ===== */
+  function genAuditId() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "";
+    for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return `JSQI-2026-${code}`;
+  }
+  function todayISO() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+  function defaultScores() {
+    const obj = {};
+    SECTIONS.forEach((sec, si) => {
+      sec.items.forEach((it, ii) => {
+        obj[`it-${si}-${ii}`] = it.anchors.length - 1;
+      });
+    });
+    return obj;
+  }
+  function defaultState() {
+    return {
+      step: 1,
+      auditId: genAuditId(),
+      storeName: "",
+      region: "표선면",
+      reviewer: "",
+      visit: "1차",
+      timeSlot: "피크",
+      visitDate: todayISO(),
+      receiptNote: "",
+      receiptChecked: false,
+      conflictDeclared: false,
+      criticals: [false, false, false, false, false],
+      criticalNotes: "",
+      scores: defaultScores(),
+      firstVisitScore: "",
+      strengths: "",
+      improvements: "",
+      summaryComment: "",
+      photos: { receipt: null, dish: null, space: null, menu: null, cond: null },
+      condPhotoMemo: ""
+    };
+  }
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState(),
+        ...parsed,
+        criticals: Array.isArray(parsed.criticals) && parsed.criticals.length === 5
+          ? parsed.criticals : [false, false, false, false, false],
+        scores: { ...defaultScores(), ...(parsed.scores || {}) },
+        photos: { receipt: null, dish: null, space: null, menu: null, cond: null, ...(parsed.photos || {}) }
+      };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (quotaErr) {
+        // Fallback: save metadata without large data URLs so draft never breaks
+        const slimPhotos = {};
+        Object.keys(state.photos || {}).forEach(k => {
+          const ph = state.photos[k];
+          slimPhotos[k] = ph ? { ...ph, dataUrl: "" } : null;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, photos: slimPhotos }));
+      }
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      document.getElementById("draftStatus").textContent = `임시 저장됨 ${hh}:${mm}`;
+    } catch {
+      document.getElementById("draftStatus").textContent = "세션 유지 중";
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  /* ===== 현장 사진 압축 및 경량 해시 ===== */
+  function quickHash(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("파일 읽기 실패"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("이미지 디코딩 실패"));
+        img.onload = () => {
+          const maxDim = 720;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.62);
+          const sizeKB = Math.round((dataUrl.length * 0.75) / 1024);
+          resolve({
+            dataUrl,
+            fileName: file.name || "field-photo.jpg",
+            sizeKB,
+            hash: quickHash(dataUrl.slice(0, 4096) + ":" + dataUrl.length),
+            capturedAt: new Date().toISOString()
+          });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ===== 계산 로직 ===== */
+  function computeMetrics() {
+    const rawSubs = [];
+    const weightedSubs = [];
+    let total = 0;
+
+    SECTIONS.forEach((sec, si) => {
+      let raw = 0;
+      sec.items.forEach((_, ii) => {
+        raw += Number(state.scores[`it-${si}-${ii}`] ?? 0);
+      });
+      const wScore = Math.round(((raw / sec.rawMax) * sec.weight) * 10) / 10;
+      rawSubs.push(raw);
+      weightedSubs.push(wScore);
+      total += wScore;
+    });
+    total = Math.round(total * 10) / 10;
+
+    const critCount = state.criticals.filter(Boolean).length;
+    const failed = critCount > 0;
+    const tier = failed
+      ? { key: "hold", stars: "✕", name: "부적격 (DISQUALIFIED)", desc: "핵심 결격 사유 적발 · 점수 무관 인증 불가", disq: true }
+      : (TIERS.find(t => total >= t.min) || TIERS[TIERS.length - 1]);
+
+    const fvRaw = String(state.firstVisitScore ?? "").trim();
+    let variance = null;
+    let reinspectionFlag = false;
+    if (fvRaw !== "" && !Number.isNaN(Number(fvRaw))) {
+      const fv = Math.max(0, Math.min(100, Number(fvRaw)));
+      variance = Math.round((total - fv) * 10) / 10;
+      reinspectionFlag = Math.abs(variance) >= 10;
+    }
+
+    // Inspector Reward Estimation (neutrality-safe: independent of score height)
+    const allScored = SECTIONS.every((sec, si) => sec.items.every((_, ii) => state.scores[`it-${si}-${ii}`] !== undefined));
+    const hasConflictPledge = !!state.conflictDeclared;
+    const hasReceipt = !!state.receiptChecked;
+    const evidenceLen = state.criticalNotes.trim().length;
+    const weakEvidenceOnCrit = failed && evidenceLen < 20;
+
+    const baseEarned = hasConflictPledge && hasReceipt && allScored;
+    const detailEarned = baseEarned && state.strengths.trim().length >= 20 && state.improvements.trim().length >= 20;
+    const crossValEarned = baseEarned && variance !== null && Math.abs(variance) <= 8;
+    const evidenceEarned = baseEarned && failed && evidenceLen >= 20;
+
+    // Field photo evidence checks
+    let lowScoreCount = 0;
+    SECTIONS.forEach((sec, si) => {
+      sec.items.forEach((_, ii) => {
+        const v = Number(state.scores[`it-${si}-${ii}`] ?? 0);
+        if (v <= 1) lowScoreCount++; // bottom 2 tiers (0 or 1)
+      });
+    });
+    const reqPhotoCount = CORE_PHOTO_SLOTS.filter(sl => !!state.photos[sl.key]).length;
+    const reqPhotosComplete = reqPhotoCount === CORE_PHOTO_SLOTS.length;
+    const condPhotoRequired = failed || lowScoreCount > 0;
+    const condPhotoAttached = !!state.photos.cond;
+    const totalPhotosAttached = reqPhotoCount + (condPhotoAttached ? 1 : 0);
+
+    let rewardEligibility = "검토 후 지급 예정";
+    let rewardHoldReason = "";
+    if (!hasConflictPledge) {
+      rewardEligibility = "리워드 지급 보류";
+      rewardHoldReason = "이해충돌 없음 서약 미체크";
+    } else if (!hasReceipt) {
+      rewardEligibility = "리워드 지급 보류";
+      rewardHoldReason = "영수증 · 자체 결제 미확인";
+    } else if (weakEvidenceOnCrit) {
+      rewardEligibility = "리워드 지급 보류";
+      rewardHoldReason = "결격 사유 증빙 메모 20자 미만";
+    } else if (!reqPhotosComplete || (condPhotoRequired && !condPhotoAttached)) {
+      rewardEligibility = "리워드 지급 보류";
+      rewardHoldReason = !reqPhotosComplete
+        ? `증빙 사진 미첨부 (필수 ${reqPhotoCount}/4)`
+        : "증빙 사진 미첨부 (조건부 결격·저점 사진 필요)";
+    }
+
+    const rewardItems = [
+      { key: "base", label: "기본 검증 리워드", desc: "영수증 확인 + 이해충돌 서약 + 5대 부문 채점", pts: REWARD_RULES.base, earned: baseEarned },
+      { key: "detail", label: "정밀 소견 보너스", desc: "강점·개선 권고 각 20자 이상 근거 작성", pts: REWARD_RULES.detail, earned: detailEarned },
+      { key: "crossVal", label: "교차 검증 일치 보너스", desc: "1차·2차 블라인드 점수 편차 ±8점 이내", pts: REWARD_RULES.crossVal, earned: crossValEarned },
+      { key: "evidence", label: "결격 증빙 보너스", desc: "결격 발견 시 증빙 메모 20자 이상 (독립 검토 후 확정)", pts: REWARD_RULES.evidence, earned: evidenceEarned }
+    ];
+    const rewardHold = rewardEligibility === "리워드 지급 보류";
+    const rewardEstimate = rewardHold ? 0 : rewardItems.reduce((acc, it) => acc + (it.earned ? it.pts : 0), 0);
+
+    return {
+      rawSubs, weightedSubs, total, critCount, failed, tier, variance, reinspectionFlag,
+      rewardItems, rewardEstimate, rewardEligibility, rewardHold, rewardHoldReason,
+      lowScoreCount, reqPhotoCount, reqPhotosComplete, condPhotoRequired, condPhotoAttached, totalPhotosAttached
+    };
+  }
+
+  /* ===== 렌더링 ===== */
+  function renderStatic() {
+    // Criticals list
+    document.getElementById("criticalList").innerHTML = CRITICALS.map(([title, desc], idx) => `
+      <label class="crit-item" data-crit-row="${idx}">
+        <input type="checkbox" data-crit="${idx}">
+        <div>
+          <div class="ct-title">${idx + 1}. ${title}</div>
+          <div class="ct-desc">${desc}</div>
+        </div>
+      </label>
+    `).join("");
+
+    // Section quick nav
+    document.getElementById("sectionNav").innerHTML = SECTIONS.map((sec, si) => `
+      <button type="button" class="sec-pill" data-scroll-sec="sec-card-${si}">${sec.short} (${sec.weight}점)</button>
+    `).join("");
+
+    // BARS scoring sections
+    document.getElementById("scoringContainer").innerHTML = SECTIONS.map((sec, si) => {
+      const itemsHtml = sec.items.map((it, ii) => {
+        const key = `it-${si}-${ii}`;
+        const maxRaw = it.anchors.length - 1;
+        const itemWeight = Math.round((maxRaw / sec.rawMax) * sec.weight * 10) / 10;
+        const tag = it.tag ? `<span class="bars-tag">${it.tag}</span>` : "";
+        const optsHtml = it.anchors.map((txt, v) => `
+          <label class="anchor-opt${v === maxRaw ? " is-max" : ""}" data-opt="${key}" data-val="${v}">
+            <input type="radio" name="${key}" value="${v}">
+            <span class="score-circle">${v}</span>
+            <span class="anchor-text">${txt}</span>
+          </label>
+        `).join("");
+        return `
+          <div class="bars-item" data-bars-item="${key}">
+            <div class="bars-head">
+              <div class="bars-q">${it.q}${tag}</div>
+              <div class="bars-pt" id="item-pt-${key}">${itemWeight} / ${itemWeight}점</div>
+            </div>
+            <div class="bars-selected-subline" id="subline-${key}">
+              <span class="badge">기준</span>
+              <span id="subline-txt-${key}"></span>
+            </div>
+            <div class="bars-options">${optsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="card" id="sec-card-${si}">
+          <div class="card-head">
+            <div>
+              <h2>${sec.title}</h2>
+              <p class="desc">부문 가중치 ${sec.weight}점 만점 (BARS 원점수 ${sec.rawMax}점 → 환산)</p>
+            </div>
+            <span class="weight-badge" id="sec-sub-${si}">${sec.weight.toFixed(1)} / ${sec.weight}점</span>
+          </div>
+          ${itemsHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function syncInputsFromState() {
+    document.getElementById("storeName").value = state.storeName;
+    document.getElementById("region").value = state.region;
+    document.getElementById("reviewer").value = state.reviewer;
+    document.getElementById("visit").value = state.visit;
+    document.getElementById("timeSlot").value = state.timeSlot;
+    document.getElementById("visitDate").value = state.visitDate;
+    document.getElementById("receiptNote").value = state.receiptNote;
+    document.getElementById("receiptChecked").checked = !!state.receiptChecked;
+    document.getElementById("conflictDeclared").checked = !!state.conflictDeclared;
+    document.getElementById("criticalNotes").value = state.criticalNotes;
+    document.getElementById("firstVisitScore").value = state.firstVisitScore;
+    document.getElementById("strengths").value = state.strengths;
+    document.getElementById("improvements").value = state.improvements;
+    document.getElementById("summaryComment").value = state.summaryComment;
+    document.getElementById("condPhotoMemo").value = state.condPhotoMemo || "";
+
+    state.criticals.forEach((checked, idx) => {
+      const cb = document.querySelector(`input[data-crit="${idx}"]`);
+      if (cb) cb.checked = !!checked;
+    });
+
+    SECTIONS.forEach((sec, si) => {
+      sec.items.forEach((_, ii) => {
+        const key = `it-${si}-${ii}`;
+        const val = String(state.scores[key] ?? 0);
+        const r = document.querySelector(`input[name="${key}"][value="${val}"]`);
+        if (r) r.checked = true;
+      });
+    });
+  }
+
+  function loadLedger() {
+    try {
+      const raw = localStorage.getItem(LEDGER_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
+  }
+  function saveLedger(items) {
+    try { localStorage.setItem(LEDGER_KEY, JSON.stringify(items)); } catch {}
+  }
+  function inspectorTierOf(points) {
+    if (points >= 100000) return "수석 인스펙터";
+    if (points >= 30000) return "공인 인스펙터";
+    return "준심사원";
+  }
+  function renderRewardDashboard() {
+    const ledger = loadLedger();
+    const sum = ledger.reduce((a, r) => a + (Number(r.points) || 0), 0);
+    const tierName = inspectorTierOf(sum);
+    document.getElementById("dashTotalPts").textContent = `${sum.toLocaleString()} P`;
+    document.getElementById("dashTierName").textContent = tierName;
+    document.querySelectorAll("#dashTierTrack .tier-node").forEach(n => {
+      n.classList.toggle("active", n.dataset.tier === tierName);
+    });
+    const container = document.getElementById("dashLedger");
+    if (ledger.length === 0) {
+      container.innerHTML = `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);text-align:center;">아직 모의 적립된 심사가 없습니다.</div>`;
+    } else {
+      container.innerHTML = ledger.slice().reverse().map(r => `
+        <div class="ledger-row">
+          <div><strong>${r.storeName || "무제 매장"}</strong> <span style="color:var(--muted);">(${r.auditId})</span></div>
+          <div style="font-family:var(--serif);font-weight:700;color:${r.points > 0 ? "var(--ok)" : "var(--burgundy)"};">${r.points > 0 ? "+" : ""}${Number(r.points).toLocaleString()} P</div>
+        </div>
+      `).join("");
+    }
+    return { sum, tierName };
+  }
+
+  function updateUI() {
+    const m = computeMetrics();
+
+    // Header & Audit ID
+    document.getElementById("headerAuditId").textContent = state.auditId;
+    document.getElementById("step1AuditBadge").textContent = state.auditId;
+
+    // Stepper active & done state
+    document.querySelectorAll(".step-btn").forEach(btn => {
+      const s = Number(btn.dataset.step);
+      btn.classList.toggle("active", s === state.step);
+      btn.classList.toggle("done", s < state.step);
+    });
+    document.querySelectorAll(".step-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === `step-${state.step}`);
+    });
+
+    // Pledge styling
+    document.getElementById("receiptBox").classList.toggle("checked", !!state.receiptChecked);
+    document.getElementById("conflictBox").classList.toggle("checked", !!state.conflictDeclared);
+
+    // Step 2 Disqualifiers
+    state.criticals.forEach((checked, idx) => {
+      const row = document.querySelector(`[data-crit-row="${idx}"]`);
+      if (row) row.classList.toggle("flagged", !!checked);
+    });
+    document.getElementById("critCountBadge").textContent = `적발 ${m.critCount} / 5`;
+    document.getElementById("redlineAlert").classList.toggle("show", m.failed);
+    document.getElementById("critPassBanner").style.display = m.failed ? "none" : "flex";
+
+    // Step 3 Live Score & BARS highlights
+    document.getElementById("liveScoreNum").textContent = m.failed ? "F" : m.total.toFixed(1);
+    const chip = document.getElementById("liveTierChip");
+    chip.textContent = m.tier.name;
+    chip.classList.toggle("disq", m.tier.disq);
+
+    SECTIONS.forEach((sec, si) => {
+      document.getElementById(`sec-sub-${si}`).textContent = `${m.weightedSubs[si].toFixed(1)} / ${sec.weight}점`;
+      sec.items.forEach((it, ii) => {
+        const key = `it-${si}-${ii}`;
+        const val = Number(state.scores[key] ?? 0);
+        const maxRaw = it.anchors.length - 1;
+        const itemMaxW = Math.round((maxRaw / sec.rawMax) * sec.weight * 10) / 10;
+        const itemCurW = Math.round((val / sec.rawMax) * sec.weight * 10) / 10;
+
+        document.getElementById(`item-pt-${key}`).textContent = `${itemCurW} / ${itemMaxW}점`;
+        document.getElementById(`subline-txt-${key}`).textContent = `${val}점 기준 — ${it.anchors[val] || ""}`;
+
+        document.querySelectorAll(`[data-opt="${key}"]`).forEach(el => {
+          el.classList.toggle("sel", Number(el.dataset.val) === val);
+        });
+      });
+    });
+
+    // Cross-Validation Variance
+    const vBadge = document.getElementById("varianceBadge");
+    const vDetail = document.getElementById("varianceDetail");
+    if (m.variance === null) {
+      vBadge.className = "variance-badge";
+      vBadge.textContent = "1차 점수 미입력";
+      vDetail.innerHTML = "1차 점수를 입력하면 현재 점수와의 편차를 자동 계산하며, ±10점 이상 차이 시 <b>재심사 권고</b> 플래그를 표시합니다.";
+    } else if (m.reinspectionFlag) {
+      const sign = m.variance > 0 ? "+" : "";
+      vBadge.className = "variance-badge warn";
+      vBadge.textContent = `재심사 권고 (편차 주의 ${sign}${m.variance.toFixed(1)}점)`;
+      vDetail.innerHTML = `<b style="color:var(--burgundy);">편차 ${sign}${m.variance.toFixed(1)}점 감지:</b> ±10점 기준을 초과하여 제3의 심사위원 교차 재심사가 권고됩니다.`;
+    } else {
+      const sign = m.variance > 0 ? "+" : "";
+      vBadge.className = "variance-badge ok";
+      vBadge.textContent = `교차 일관성 양호 (${sign}${m.variance.toFixed(1)}점)`;
+      vDetail.innerHTML = `1차 점수 대비 편차 <b>${sign}${m.variance.toFixed(1)}점</b>으로 허용 오차(±10점 미만) 이내입니다.`;
+    }
+
+    // Step 4 Report Card
+    document.getElementById("certStars").textContent = m.tier.stars;
+    const certTier = document.getElementById("certTier");
+    certTier.textContent = m.tier.name;
+    certTier.classList.toggle("disq", m.tier.disq);
+    document.getElementById("certSubtitle").textContent = m.tier.desc;
+    const certBox = document.getElementById("certScoreBox");
+    certBox.classList.toggle("disq", m.tier.disq);
+    document.getElementById("certScoreNum").textContent = m.failed ? "F" : m.total.toFixed(1);
+
+    const regionLabel = state.region === "기타" ? "기타 제주지역" : state.region;
+    const visitLabel = state.visit === "1차" ? "1차 익명" : state.visit === "2차" ? "2차 교차" : "재심사";
+    document.getElementById("repAuditId").textContent = state.auditId;
+    document.getElementById("repStoreName").textContent = state.storeName.trim() || "미입력 매장";
+    document.getElementById("repRegion").textContent = regionLabel;
+    document.getElementById("repVisit").textContent = `${visitLabel} · ${state.timeSlot}`;
+    document.getElementById("repReviewer").textContent = state.reviewer.trim() || "익명 평가단";
+    let statusStr = m.failed ? `결격 ${m.critCount}건` : "결격 없음";
+    if (m.reinspectionFlag) statusStr += " · 재심사 권고";
+    else if (m.variance !== null) statusStr += ` · 편차 ${m.variance > 0 ? "+" : ""}${m.variance.toFixed(1)}`;
+    document.getElementById("repStatusFlag").textContent = statusStr;
+
+    renderBars(m.weightedSubs);
+    renderRadar(m.weightedSubs);
+    renderTierLegend(m.tier.key, m.failed);
+
+    // Field Photo Evidence UI
+    renderPhotoSlots(m);
+    const pBadge = document.getElementById("photoCountBadge");
+    pBadge.textContent = `필수 사진 ${m.reqPhotoCount} / 4 완료` + (m.condPhotoRequired ? (m.condPhotoAttached ? " · 조건부 완료" : " · 조건부 필요") : "");
+    document.getElementById("step2PhotoTag").textContent = `필수 사진 ${m.reqPhotoCount}/4` + (m.condPhotoRequired ? (m.condPhotoAttached ? " · 조건부 ✓" : " · 조건부 필요") : "");
+    document.getElementById("step2PhotoTag").className = "photo-tag " + (m.reqPhotosComplete && (!m.condPhotoRequired || m.condPhotoAttached) ? "done" : "req");
+
+    // Step 4 Report Photo Thumbnails
+    const repPBadge = document.getElementById("repPhotoBadge");
+    repPBadge.textContent = `필수 사진 ${m.reqPhotoCount} / 4 완료`;
+    repPBadge.className = "photo-tag " + (m.reqPhotosComplete ? "done" : "req");
+    document.getElementById("repPhotoGrid").innerHTML = CORE_PHOTO_SLOTS.map(sl => {
+      const ph = state.photos[sl.key];
+      return `
+        <div class="rep-photo-tile">
+          <div class="img-box">${ph && ph.dataUrl ? `<img src="${ph.dataUrl}" alt="${sl.label}">` : (ph ? `저장됨 (${ph.sizeKB}KB)` : "미첨부")}</div>
+          <div class="cap">${sl.label}</div>
+        </div>
+      `;
+    }).join("");
+    const repCondWrap = document.getElementById("repCondPhotoWrap");
+    if (m.condPhotoRequired || m.condPhotoAttached) {
+      const cph = state.photos.cond;
+      repCondWrap.style.display = "block";
+      repCondWrap.innerHTML = `
+        <div style="display:flex;gap:12px;align-items:center;padding:10px;border:1px solid ${m.condPhotoAttached ? "var(--brass)" : "var(--burgundy)"};background:${m.condPhotoAttached ? "var(--brass-soft)" : "var(--burgundy-soft)"};border-radius:8px;">
+          <div style="width:92px;height:68px;border-radius:6px;overflow:hidden;background:#EFECE6;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);">
+            ${cph && cph.dataUrl ? `<img src="${cph.dataUrl}" alt="조건부 증빙" style="width:100%;height:100%;object-fit:cover;">` : (cph ? `${cph.sizeKB}KB` : "미첨부")}
+          </div>
+          <div style="font-size:12px;line-height:1.45;">
+            <strong style="color:var(--charcoal);">${COND_PHOTO_SLOT.label}</strong>
+            <div style="color:var(--muted);">${state.condPhotoMemo ? state.condPhotoMemo : (m.condPhotoAttached ? "증빙 사진 첨부 완료" : "결격 또는 저점 항목 감지 — 증빙 사진 첨부 필요")}</div>
+          </div>
+        </div>
+      `;
+    } else {
+      repCondWrap.style.display = "none";
+    }
+
+    // Reward previews (Step 1, Step 4, Dashboard)
+    const { tierName } = renderRewardDashboard();
+    const s1Bar = document.getElementById("step1RewardBar");
+    s1Bar.classList.toggle("hold", m.rewardHold);
+    document.getElementById("step1RewardAmt").textContent = m.rewardHold
+      ? "0 P · 지급 보류"
+      : `${m.rewardEstimate.toLocaleString()} P · 검토 후 지급 예정`;
+    document.getElementById("step1RewardReason").textContent = m.rewardHold
+      ? m.rewardHoldReason
+      : "점수와 무관한 독립 검증 리워드";
+
+    const repCard = document.getElementById("reportRewardCard");
+    repCard.classList.toggle("hold", m.rewardHold);
+    const repChip = document.getElementById("repRewardStatusChip");
+    repChip.classList.toggle("hold", m.rewardHold);
+    repChip.textContent = m.rewardHold ? `${m.rewardEligibility} (${m.rewardHoldReason})` : m.rewardEligibility;
+    document.getElementById("repRewardTotal").textContent = `${m.rewardEstimate.toLocaleString()} P`;
+    document.getElementById("repInspectorTier").textContent = `누적 등급: ${tierName}`;
+    document.getElementById("repRewardBreakdown").innerHTML = m.rewardItems.map(it => `
+      <li class="${it.earned && !m.rewardHold ? "earned" : ""}">
+        <div><strong>${it.label}</strong><span class="rb-desc">${it.desc}</span></div>
+        <span class="rb-pts">${it.earned && !m.rewardHold ? "+" : ""}${it.earned && !m.rewardHold ? it.pts.toLocaleString() + " P" : "미충족"}</span>
+      </li>
+    `).join("");
+
+    // Submit gate
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    if (!state.conflictDeclared) {
+      submitBtn.disabled = true;
+      statusMsg.style.color = "var(--burgundy)";
+      statusMsg.textContent = "Step 1의 '이해충돌 없음 서약' 체크 후 제출 버튼이 활성화됩니다.";
+    } else {
+      submitBtn.disabled = false;
+      if (statusMsg.textContent.includes("이해충돌 없음 서약")) {
+        statusMsg.textContent = "";
+      }
+    }
+  }
+
+  function photoSlotHTML(slot, ph, isCond = false) {
+    const filled = !!ph;
+    const tagCls = filled ? "done" : "req";
+    const tagTxt = filled ? "첨부 완료" : (isCond ? "조건부 필수" : "필수");
+    const thumb = ph && ph.dataUrl
+      ? `<img src="${ph.dataUrl}" alt="${slot.label}">`
+      : `<div class="photo-empty-hint">${ph ? `메타데이터 유지 (${ph.sizeKB}KB · 재촬영 가능)` : "카메라 촬영 또는 사진 선택"}</div>`;
+    return `
+      <div class="photo-slot${filled ? " filled" : ""}${isCond && !filled ? " cond-required" : ""}">
+        <div class="photo-slot-head">
+          <div>
+            <div class="photo-slot-title">${slot.label}</div>
+            <div class="photo-slot-sub">${slot.desc}</div>
+          </div>
+          <span class="photo-tag ${tagCls}">${tagTxt}</span>
+        </div>
+        <div class="photo-thumb-wrap">${thumb}</div>
+        ${ph ? `<div class="photo-meta-line">${ph.fileName} · ${ph.sizeKB}KB · #${ph.hash}</div>` : ""}
+        <div class="photo-actions">
+          <label class="photo-upload-btn">
+            ${filled ? "사진 교체" : "촬영 / 업로드"}
+            <input type="file" accept="image/*" capture="environment" data-photo-input="${slot.key}">
+          </label>
+          ${filled ? `<button type="button" class="photo-del-btn" data-photo-del="${slot.key}">삭제</button>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPhotoSlots(m) {
+    document.getElementById("corePhotoGrid").innerHTML = CORE_PHOTO_SLOTS
+      .map(sl => photoSlotHTML(sl, state.photos[sl.key], false)).join("");
+
+    const condSec = document.getElementById("condPhotoSection");
+    if (m.condPhotoRequired || m.condPhotoAttached) {
+      condSec.style.display = "block";
+      const reasons = [];
+      if (m.failed) reasons.push(`결격 ${m.critCount}건`);
+      if (m.lowScoreCount > 0) reasons.push(`하위 2단계 저점 ${m.lowScoreCount}건`);
+      document.getElementById("condReasonBadge").textContent = reasons.length ? reasons.join(" · ") : "조건부 증빙 첨부됨";
+      document.getElementById("condPhotoSlotMount").innerHTML = photoSlotHTML(COND_PHOTO_SLOT, state.photos.cond, true);
+    } else {
+      condSec.style.display = "none";
+    }
+  }
+
+  function renderBars(weightedSubs) {
+    document.getElementById("barBreakdown").innerHTML = SECTIONS.map((sec, i) => {
+      const val = weightedSubs[i];
+      const pct = Math.max(0, Math.min(100, (val / sec.weight) * 100));
+      return `
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>${sec.short}</span>
+            <span>${val.toFixed(1)} / ${sec.weight}점 (${Math.round(pct)}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderRadar(weightedSubs) {
+    const svg = document.getElementById("radarSvg");
+    const cx = 130, cy = 128, maxR = 80;
+    const angles = SECTIONS.map((_, i) => (-Math.PI / 2) + (i * 2 * Math.PI / SECTIONS.length));
+
+    const pt = (r, a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+    const rings = [0.25, 0.5, 0.75, 1].map(f => {
+      const pts = angles.map(a => pt(maxR * f, a)).join(" ");
+      return `<polygon points="${pts}" fill="none" stroke="#DDD4C4" stroke-width="1"/>`;
+    }).join("");
+
+    const axes = angles.map(a => {
+      const [x, y] = pt(maxR, a).split(",");
+      return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#DDD4C4" stroke-width="1"/>`;
+    }).join("");
+
+    const dataPts = SECTIONS.map((sec, i) => {
+      const ratio = Math.max(0, Math.min(1, weightedSubs[i] / sec.weight));
+      return pt(maxR * ratio, angles[i]);
+    });
+
+    const dots = dataPts.map(p => {
+      const [x, y] = p.split(",");
+      return `<circle cx="${x}" cy="${y}" r="3.5" fill="#7A1E2C" stroke="#FFFEFB" stroke-width="1.2"/>`;
+    }).join("");
+
+    const labels = SECTIONS.map((sec, i) => {
+      const [x, y] = pt(maxR + 22, angles[i]).split(",");
+      const anchor = Math.abs(Math.cos(angles[i])) < 0.2 ? "middle" : (Math.cos(angles[i]) > 0 ? "start" : "end");
+      return `<text x="${x}" y="${Number(y) + 4}" font-size="11.5" font-weight="700" fill="#36332E" text-anchor="${anchor}">${sec.short}</text>`;
+    }).join("");
+
+    svg.innerHTML = `
+      ${rings}
+      ${axes}
+      <polygon points="${dataPts.join(" ")}" fill="rgba(122, 30, 44, 0.22)" stroke="#7A1E2C" stroke-width="2"/>
+      ${dots}
+      ${labels}
+    `;
+  }
+
+  function renderTierLegend(activeKey, failed) {
+    document.getElementById("tierLegend").innerHTML = TIERS.map(t => `
+      <div class="legend-item${(!failed && t.key === activeKey) || (failed && t.key === "hold") ? " current" : ""}">
+        <strong>${t.stars} ${t.short}</strong>
+        <span>${t.desc}</span>
+      </div>
+    `).join("");
+  }
+
+  function buildPayload() {
+    const m = computeMetrics();
+    const flaggedTitles = CRITICALS.filter((_, i) => state.criticals[i]).map(c => c[0]);
+    return {
+      // 기존 GAS_URL v2.0 호환 필드 유지
+      storeName: state.storeName.trim(),
+      region: state.region,
+      reviewer: state.reviewer.trim() || "익명 평가단",
+      visit: state.visit,
+      critical: m.failed ? "Y" : "N",
+      s1: m.weightedSubs[0],
+      s2: m.weightedSubs[1],
+      s3: m.weightedSubs[2],
+      s4: m.weightedSubs[3],
+      s5: m.weightedSubs[4],
+      total: m.failed ? "F" : m.total,
+      grade: m.tier.name,
+
+      // v3.0 감사 추적 확장 필드
+      version: "3.0",
+      auditId: state.auditId,
+      visitDate: state.visitDate,
+      timeSlot: state.timeSlot,
+      receiptChecked: state.receiptChecked,
+      receiptNote: state.receiptNote.trim(),
+      conflictDeclared: state.conflictDeclared,
+      criticalItems: flaggedTitles,
+      criticalNotes: state.criticalNotes.trim(),
+      rawS1: m.rawSubs[0],
+      rawS2: m.rawSubs[1],
+      rawS3: m.rawSubs[2],
+      rawS4: m.rawSubs[3],
+      rawS5: m.rawSubs[4],
+      firstVisitScore: m.variance !== null ? Number(state.firstVisitScore) : null,
+      variance: m.variance,
+      reinspectionFlag: m.reinspectionFlag,
+      strengths: state.strengths.trim(),
+      improvements: state.improvements.trim(),
+      summaryComment: state.summaryComment.trim(),
+
+      // v3.0 독립 심사원 리워드 확장 필드
+      inspectorRewardEstimate: m.rewardEstimate,
+      rewardEligibility: m.rewardHold ? `${m.rewardEligibility} (${m.rewardHoldReason})` : m.rewardEligibility,
+      rewardBreakdown: m.rewardItems.reduce((acc, it) => { acc[it.key] = (it.earned && !m.rewardHold) ? it.pts : 0; return acc; }, {}),
+      inspectorTier: inspectorTierOf(loadLedger().reduce((a, r) => a + (Number(r.points) || 0), 0)),
+
+      // v3.0 현장 증빙 사진 경량 메타데이터 (base64 미포함 · GAS 안전)
+      photoEvidenceCount: m.totalPhotosAttached,
+      requiredPhotosComplete: m.reqPhotosComplete,
+      conditionalPhotoRequired: m.condPhotoRequired,
+      conditionalPhotosAttached: m.condPhotoAttached ? 1 : 0,
+      condPhotoMemo: (state.condPhotoMemo || "").trim(),
+      photoEvidenceMeta: [...CORE_PHOTO_SLOTS, COND_PHOTO_SLOT]
+        .filter(sl => !!state.photos[sl.key])
+        .map(sl => ({
+          slot: sl.key,
+          label: sl.label,
+          fileName: state.photos[sl.key].fileName,
+          hash: state.photos[sl.key].hash,
+          sizeKB: state.photos[sl.key].sizeKB,
+          capturedAt: state.photos[sl.key].capturedAt
+        }))
+    };
+  }
+
+  function autoDraftComments() {
+    const m = computeMetrics();
+    const pairs = SECTIONS.map((sec, i) => ({
+      short: sec.short,
+      ratio: m.weightedSubs[i] / sec.weight,
+      score: m.weightedSubs[i],
+      weight: sec.weight
+    })).sort((a, b) => b.ratio - a.ratio);
+
+    const top = pairs[0];
+    const low = pairs[pairs.length - 1];
+    state.strengths = `${top.short} 부문에서 ${top.score.toFixed(1)}/${top.weight}점(${Math.round(top.ratio * 100)}%)으로 가장 높은 완성도를 보였습니다.`;
+    state.improvements = `${low.short} 부문(${low.score.toFixed(1)}/${low.weight}점)의 현장 기준 일관성을 보완하면 차기 검증에서 등급 상승 여지가 있습니다.`;
+    state.summaryComment = m.failed
+      ? `핵심 결격 사유가 확인되어 점수(${m.total.toFixed(1)}점)와 무관하게 즉시 부적격 판정되었습니다. 시정 조치 및 증빙 제출 후 재심사를 권장합니다.`
+      : `총점 ${m.total.toFixed(1)}점으로 '${m.tier.name}' 등급에 해당합니다.${m.reinspectionFlag ? " 1차 점수 대비 ±10점 이상 편차가 감지되어 교차 재심사를 권고합니다." : " 익명 관찰 기준 전반적인 서비스 품질이 안정적입니다."}`;
+
+    syncInputsFromState();
+    saveState();
+    showToast("점수 기반 총평 초안을 생성했습니다.");
+  }
+
+  /* ===== 이벤트 바인딩 ===== */
+  function goToStep(step) {
+    state.step = Math.max(1, Math.min(4, Number(step)));
+    saveState();
+    updateUI();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bindEvents() {
+    // Stepper & navigation
+    document.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => goToStep(btn.dataset.step));
+    });
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => goToStep(btn.dataset.goto));
+    });
+
+    // Section quick scroll
+    document.getElementById("sectionNav").addEventListener("click", e => {
+      const btn = e.target.closest(".sec-pill");
+      if (!btn) return;
+      document.querySelectorAll(".sec-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = document.getElementById(btn.dataset.scrollSec);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Inputs
+    const textIds = ["storeName", "region", "reviewer", "visit", "timeSlot", "visitDate", "receiptNote", "criticalNotes", "firstVisitScore", "strengths", "improvements", "summaryComment", "condPhotoMemo"];
+    textIds.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => {
+        state[id] = el.value;
+        saveState();
+        updateUI();
+      });
+      el.addEventListener("change", () => {
+        state[id] = el.value;
+        saveState();
+        updateUI();
+      });
+    });
+
+    // Checkboxes
+    document.getElementById("receiptChecked").addEventListener("change", e => {
+      state.receiptChecked = e.target.checked;
+      saveState();
+      updateUI();
+    });
+    document.getElementById("conflictDeclared").addEventListener("change", e => {
+      state.conflictDeclared = e.target.checked;
+      saveState();
+      updateUI();
+    });
+
+    // Criticals
+    document.getElementById("criticalList").addEventListener("change", e => {
+      if (!e.target.matches("input[data-crit]")) return;
+      const idx = Number(e.target.dataset.crit);
+      state.criticals[idx] = e.target.checked;
+      saveState();
+      updateUI();
+    });
+
+    // BARS radios
+    document.getElementById("scoringContainer").addEventListener("change", e => {
+      if (!e.target.matches('input[type="radio"]')) return;
+      state.scores[e.target.name] = Number(e.target.value);
+      saveState();
+      updateUI();
+    });
+
+    // Field photo upload / replace / delete delegation
+    const photoCard = document.getElementById("photoEvidenceCard");
+    photoCard.addEventListener("change", async e => {
+      const inp = e.target.closest("input[data-photo-input]");
+      if (!inp || !inp.files || !inp.files[0]) return;
+      const slotKey = inp.dataset.photoInput;
+      try {
+        showToast("사진을 압축해 첨부하는 중입니다...");
+        const compressed = await compressImageFile(inp.files[0]);
+        state.photos[slotKey] = compressed;
+        saveState();
+        updateUI();
+        showToast(`증빙 사진 첨부 완료 (${compressed.sizeKB}KB)`);
+      } catch (err) {
+        showToast("이미지 처리에 실패했습니다. 다른 사진으로 시도해 주세요.");
+        console.error(err);
+      }
+      inp.value = "";
+    });
+    photoCard.addEventListener("click", e => {
+      const del = e.target.closest("button[data-photo-del]");
+      if (!del) return;
+      const slotKey = del.dataset.photoDel;
+      state.photos[slotKey] = null;
+      saveState();
+      updateUI();
+      showToast("첨부 사진을 삭제했습니다.");
+    });
+
+    // Charter modal
+    document.getElementById("openCharterBtn").addEventListener("click", () => {
+      document.getElementById("charterModal").classList.add("open");
+    });
+    document.getElementById("closeCharterBtn").addEventListener("click", () => {
+      document.getElementById("charterModal").classList.remove("open");
+    });
+    document.getElementById("charterModal").addEventListener("click", e => {
+      if (e.target.id === "charterModal") e.target.classList.remove("open");
+    });
+
+    // Reward modal
+    const openReward = () => { renderRewardDashboard(); document.getElementById("rewardModal").classList.add("open"); };
+    document.getElementById("openRewardBtn").addEventListener("click", openReward);
+    document.getElementById("step1OpenRewardBtn").addEventListener("click", openReward);
+    document.getElementById("closeRewardBtn").addEventListener("click", () => {
+      document.getElementById("rewardModal").classList.remove("open");
+    });
+    document.getElementById("rewardModal").addEventListener("click", e => {
+      if (e.target.id === "rewardModal") e.target.classList.remove("open");
+    });
+    document.getElementById("simulateLogBtn").addEventListener("click", () => {
+      const m = computeMetrics();
+      const ledger = loadLedger();
+      if (ledger.some(r => r.auditId === state.auditId)) {
+        showToast("이미 이 심사 번호가 모의 적립되어 있습니다.");
+        return;
+      }
+      ledger.push({
+        auditId: state.auditId,
+        storeName: state.storeName.trim() || "미입력 매장",
+        points: m.rewardEstimate,
+        status: m.rewardEligibility,
+        date: state.visitDate
+      });
+      saveLedger(ledger);
+      updateUI();
+      showToast(m.rewardHold ? "보류 상태로 모의 기록되었습니다 (0 P)." : `+${m.rewardEstimate.toLocaleString()} P 모의 적립되었습니다.`);
+    });
+    document.getElementById("clearLedgerBtn").addEventListener("click", () => {
+      saveLedger([]);
+      updateUI();
+      showToast("누적 모의 이력을 비웠습니다.");
+    });
+
+    // Reset modal
+    const openReset = () => document.getElementById("resetModal").classList.add("open");
+    document.getElementById("btnResetStep1").addEventListener("click", openReset);
+    document.getElementById("btnResetStep4").addEventListener("click", openReset);
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("open");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state = defaultState();
+      saveState();
+      syncInputsFromState();
+      updateUI();
+      document.getElementById("resetModal").classList.remove("open");
+      document.getElementById("statusMsg").textContent = "";
+      showToast("새 심사로 초기화되었습니다.");
+    });
+
+    // Auto-draft
+    document.getElementById("autoDraftBtn").addEventListener("click", autoDraftComments);
+
+    // Print
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // JSON export
+    document.getElementById("jsonExportBtn").addEventListener("click", () => {
+      const payload = buildPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${payload.auditId}_${(payload.storeName || "report").replace(/\s+/g, "_")}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("JSON 리포트 파일을 내보냈습니다.");
+    });
+
+    // Submit to GAS_URL
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const statusMsg = document.getElementById("statusMsg");
+      if (!state.storeName.trim()) {
+        statusMsg.style.color = "var(--burgundy)";
+        statusMsg.textContent = "Step 1에서 대상 매장명을 먼저 입력해 주세요.";
+        showToast("대상 매장명을 입력해 주세요.");
+        goToStep(1);
+        document.getElementById("storeName").focus();
+        return;
+      }
+      if (!state.conflictDeclared) {
+        statusMsg.style.color = "var(--burgundy)";
+        statusMsg.textContent = "이해충돌 없음 서약 체크박스에 동의해야 제출할 수 있습니다.";
+        return;
+      }
+
+      const payload = buildPayload();
+      statusMsg.style.color = "var(--muted)";
+      statusMsg.textContent = "GAS 서버로 심사 결과를 전송 중입니다...";
+
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusMsg.style.color = "var(--ok)";
+        statusMsg.textContent = `✓ '${payload.storeName}' (${payload.auditId}) 결과가 저장되었습니다 · ${payload.grade}`;
+        showToast("GAS 서버 전송이 완료되었습니다.");
+      } catch (err) {
+        statusMsg.style.color = "var(--burgundy)";
+        statusMsg.textContent = "전송 실패 — 네트워크 상태 또는 GAS 배포 권한(모든 사용자)을 확인해 주세요. JSON 내보내기로 백업할 수 있습니다.";
+        console.error(err);
+      }
+    });
+  }
+
+  /* ===== 초기화 ===== */
+  renderStatic();
+  syncInputsFromState();
+  bindEvents();
+  updateUI();
+})();
 </script>
 </body>
 </html>
